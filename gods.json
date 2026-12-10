@@ -1,0 +1,1424 @@
+{
+  "version": 12,
+  "coverageVersion": 1,
+  "imageSchema": [
+    "silhouette",
+    "idle",
+    "journal",
+    "staggered"
+  ],
+  "bosses": [
+    {
+      "id": 1,
+      "name": "Gruz Mother",
+      "pantheonOrder": {
+        "pantheon1": 2,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Slumbering god of fertility",
+      "plinthInscription": "I sleep amongst winding roads",
+      "journalEncountered": "Mature gruzzer that carries its young in its belly. Attacks by hurling its huge body around.",
+      "journalCompleted": "Bizarrely, this monster does not lay eggs but instead carries its young inside of its fat stomach. This strange practice seems to exhaust the creature, making it sleepy and vulnerable. Take advantage!",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/d/d1/Statue_Gruz_Mother.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/b/bc/Gruz_Mother_Awake.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/9/9f/B_Gruz_Mother.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/8/87/Gruz_Mother_Corpse.png"
+      },
+      "dreamDialoguesEncountered": [
+        "..Full...Almost time...",
+        "...Danger...Tired...Kill...",
+        "...Sleep... Dying..."
+      ],
+      "floor": "lower",
+      "category": "standard"
+    },
+    {
+      "id": 2,
+      "name": "Vengefly King",
+      "pantheonOrder": {
+        "pantheon1": 1,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Vicious god of territories",
+      "plinthInscription": "I keep guard above a verdant land",
+      "journalEncountered": "Patriarch of a vengefly colony. Swoops at intruders and cries out for reinforcements if threatened.",
+      "journalCompleted": "A filthy creature that is happy to chew on any old thing it finds discarded on the cavern floor. When it notices a threat it will annoyingly scream and shriek, so kill it swiftly.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/f/f0/Statue_Vengefly_King.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/4/41/B_Vengefly_King.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/5/5a/Vengefly_King_Zote.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/5/5a/B_Zote.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...Rage...",
+        "...Defend...Kill...",
+        "...Light..."
+      ],
+      "floor": "lower",
+      "category": "standard"
+    },
+    {
+      "id": 3,
+      "name": "Brooding Mawlek",
+      "pantheonOrder": {
+        "pantheon1": 9,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Lonely god of the nest",
+      "plinthInscription": "I call out to no one, hidden by roads and highways",
+      "journalEncountered": "Ferocious but extremely social creature. Becomes aggressive if not able to mingle with its own kind.",
+      "journalCompleted": "I hear this beast crying out sometimes as I prowl the caverns, although I've never actually laid eyes on it. Who or what is it calling for? As far as I can tell, its voice is never answered.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/f/fb/Statue_Brooding_Mawlek.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/8/81/Mawlek_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/b/b3/Brooding_Mawlek.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/4/42/B_Brooding_Mawlek2.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Where are they...?",
+        "Do they hear me...?",
+        "...Alone...Alone..."
+      ],
+      "floor": "lower",
+      "category": "standard"
+    },
+    {
+      "id": 4,
+      "name": "False Knight",
+      "pantheonOrder": {
+        "pantheon1": 3,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Angry god of the downtrodden",
+      "plinthInscription": "I protect the weak in the heart of the crossroads",
+      "journalEncountered": "A maggot driven mad by a strange force. Inhabits a stolen armoured shell.",
+      "journalCompleted": "Weak creatures love to steal the strength of others. Their lives are brief and fearful, and they yearn to have the power to dominate those who have dominated them.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/9/9e/Statue_False_Knight.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/1/1d/Boss_false_knight.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/9/98/B_False_Knight.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/c/c1/False_Knight_Unmasked.png"
+      },
+      "dreamDialoguesEncountered": [
+        "I'm braver than all of you!",
+        "I'm the strongest now!",
+        "This great shell...It belongs to me!"
+      ],
+      "dreamDialoguesCompleted": [
+        "I wanted it.... the strength to protect the others...",
+        "When I saw that Knight... sleeping... safe in his big armoured shell...",
+        "It wasn't madness that drove me to it... I just wanted it...",
+        "But... in the end? If strength cannot save you, then what can...?"
+      ],
+      "floor": "lower",
+      "category": "standard",
+      "versionGroup": "alternate-01",
+      "versionOrder": 1
+    },
+    {
+      "id": 5,
+      "name": "Failed Champion",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Baleful god of regrets",
+      "plinthInscription": "I protect the weak in the heart of the crossroads",
+      "journalEncountered": "A maggot driven mad by a strange force. Inhabits a stolen armoured shell.",
+      "journalCompleted": "Weak creatures love to steal the strength of others. Their lives are brief and fearful, and they yearn to have the power to dominate those who have dominated them.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/9/9e/Statue_False_Knight.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/3/37/Maggot_praying.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/5/53/B_Maggot.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/a/ac/Failed-Champion.png"
+      },
+      "dreamDialoguesEncountered": [
+        "I'm braver than all of you!",
+        "I'm the strongest now!",
+        "This great shell...It belongs to me!"
+      ],
+      "dreamDialoguesCompleted": [
+        "I wanted it.... the strength to protect the others...",
+        "When I saw that Knight... sleeping... safe in his big armoured shell...",
+        "It wasn't madness that drove me to it... I just wanted it...",
+        "But... in the end? If strength cannot save you, then what can...?"
+      ],
+      "floor": "lower",
+      "category": "dream_variant",
+      "versionGroup": "alternate-01",
+      "versionOrder": 2
+    },
+    {
+      "id": 6,
+      "name": "Hornet Protector",
+      "pantheonOrder": {
+        "pantheon1": 5,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "God protector of a fading land",
+      "plinthInscription": "I watch over lush pathways and distant ash-swept graves",
+      "journalEncountered": "Skilled protector of Hallownest’s ruins. Wields a needle and thread.",
+      "journalCompleted": "I have seen this nimble little creature. I thought her prey and pounced at her, but with a flash she stabbed me with her flying stinger and darted away. Could she be... a Hunter?",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/b/b4/Statue_Hornet_Protector.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/1/16/Hornet_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/8/89/B_Hornet.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/3/37/Hornet_Stagger.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Too weak, little ghost...",
+        "No shadow will haunt me...",
+        "Only pity for your cursed kind.",
+        "...Do they watch us struggle?..",
+        "Do you haunt my dreams... Or I yours?",
+        "Little Ghost... What dreams we share..."
+      ],
+      "floor": "lower",
+      "category": "standard",
+      "versionGroup": "alternate-02",
+      "versionOrder": 1
+    },
+    {
+      "id": 7,
+      "name": "Hornet Sentinel",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": 9,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "God protector of a fading land",
+      "plinthInscription": "I watch over lush pathways and distant ash-swept graves",
+      "journalEncountered": "Skilled protector of Hallownest’s ruins. Wields a needle and thread.",
+      "journalCompleted": "I have seen this nimble little creature. I thought her prey and pounced at her, but with a flash she stabbed me with her flying stinger and darted away. Could she be... a Hunter?",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/e/ec/Statue_Hornet_Sentinel.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/d/da/Hornet_Beast%27s_Den.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/8/89/B_Hornet.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/3/37/Hornet_Stagger.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Could this one succeed?",
+        "From where does it draw this strength?",
+        "Is it strong enough?",
+        "...Do they watch us struggle?..",
+        "Do you haunt my dreams... Or I yours?",
+        "Little Ghost... What dreams we share..."
+      ],
+      "floor": "lower",
+      "category": "standard_variant",
+      "versionGroup": "alternate-02",
+      "versionOrder": 2
+    },
+    {
+      "id": 8,
+      "name": "Massive Moss Charger",
+      "pantheonOrder": {
+        "pantheon1": 4,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Restless god of those who band together",
+      "plinthInscription": "Together we hunt in paths overgrown with green",
+      "journalEncountered": "Family of creatures that have learnt to bulk up with moss and live as one.",
+      "journalCompleted": "There is strength in numbers, yes, but these creatures never had much strength to begin with. Cut through their trickery!",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/c/c1/Statue_Massive_Moss_Charger.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/6/63/B_Massive_Moss_Charger.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/6/63/B_Massive_Moss_Charger.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/e/ee/Moss_Charger_Mossless.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...Light...Danger...",
+        "...Safe...Dark...",
+        "...Hungry...Hungry...",
+        "...Scared...",
+        "...Eat...When...",
+        "...Kill...Hurt...",
+        "...Away. Away...",
+        "...Pain..."
+      ],
+      "floor": "lower",
+      "category": "standard"
+    },
+    {
+      "id": 9,
+      "name": "Flukemarm",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": 8,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Alluring god of motherhood",
+      "plinthInscription": "I lie within a maze of pipes",
+      "journalEncountered": "An insatiable breeder. Has populated the Waterways with its kind. Its insides double as a nest for young Flukefeys.",
+      "journalCompleted": "The desire to breed, to leave behind a memory of ourselves in the shape of a child... it seems to be etched deep into the heart of every living creature. I too have felt the pull of that base instinct.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/e/e1/Statue_Flukemarm.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/1/1b/B_Flukemarm.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/8/8c/Flukemarm_Unprovoked.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/8/8c/Flukemarm_Unprovoked.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...Breed...",
+        "...Kill...",
+        "...Keep away..."
+      ],
+      "floor": "lower",
+      "category": "standard"
+    },
+    {
+      "id": 10,
+      "name": "Mantis Lords",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": 5,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Noble sister gods of combat",
+      "plinthInscription": "We watch over a village of warriors",
+      "journalEncountered": "Leaders of the Mantis tribe and its finest warriors. They bear thin nail-lances and attack with blinding speed.",
+      "journalCompleted": "The Mantis tribe and the bugs of old Hallownest had no love for each other. The Mantises outlived their rivals though, and their civilisation still stands.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/3/37/Statue_Mantis_Lords.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/e/e2/Mantis_Lord_Single.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/d/d6/B_Mantis_Lords.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/e/e2/Boss_mantis_lords.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...At last a true challenger...",
+        "...Honour from one of its kind...",
+        "This one shows promise..."
+      ],
+      "floor": "lower",
+      "category": "standard",
+      "versionGroup": "alternate-03",
+      "versionOrder": 1
+    },
+    {
+      "id": 11,
+      "name": "Sisters of Battle",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Noble sister gods of combat",
+      "plinthInscription": "We watch over a village of warriors",
+      "journalEncountered": "Leaders of the Mantis tribe and its finest warriors. They bear thin nail-lances and attack with blinding speed.",
+      "journalCompleted": "The Mantis tribe and the bugs of old Hallownest had no love for each other. The Mantises outlived their rivals though, and their civilisation still stands.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/3/37/Statue_Mantis_Lords.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/e/e2/Mantis_Lord_Single.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/d/d6/B_Mantis_Lords.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/e/e2/Boss_mantis_lords.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...At last a true challenger...",
+        "...Honour from one of its kind...",
+        "This one shows promise..."
+      ],
+      "floor": "lower",
+      "category": "pantheonist",
+      "versionGroup": "alternate-03",
+      "versionOrder": 2
+    },
+    {
+      "id": 12,
+      "name": "Oblobbles",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": 4,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Lover gods of faith and devotion",
+      "plinthInscription": "Together we are chained in a strange colosseum",
+      "journalEncountered": "Larger cousin of the Obble.",
+      "journalCompleted": "Having a mate by your side... one that will never leave you until death. Strange. No mate has ever come forth to stay by my side...",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/0/0e/Statue_Oblobbles.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/0/09/B_Oblobble.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/0/09/B_Oblobble.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/0/09/B_Oblobble.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...Hungry...Tired...Hungry...",
+        "...Brothers...Sisters...Mother...",
+        "...Hurt...Kill...Hurt...Kill..."
+      ],
+      "floor": "lower",
+      "category": "standard"
+    },
+    {
+      "id": 13,
+      "name": "Hive Knight",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": 1,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Watchful god of duty",
+      "plinthInscription": "I guard the heart of the hive for my Queen",
+      "journalEncountered": "Loyal protector of the Hive's Queen. Flightless but ferocious in battle.",
+      "journalCompleted": "Some creatures are born with duties and loyalties marked indelibly upon their minds. They are strong, but they are slaves.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/a/ac/Statue_Hive_Knight.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/f/fe/Hive_Knight_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/f/fd/Hive_Knight.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/6/68/Hive_Knight_Stagger.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Are you watching?",
+        "Have faith in me!",
+        "When you wake... the Hive..."
+      ],
+      "floor": "lower",
+      "category": "standard"
+    },
+    {
+      "id": 14,
+      "name": "Broken Vessel",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": 9,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Broken shell of an empty god",
+      "plinthInscription": "I sleep in the deep caves below the world",
+      "journalEncountered": "Shattered corpse, reanimated by infected parasites.",
+      "journalCompleted": "The shape of this creature... I have seen something like it before. More than once, perhaps. It looks a little like the bugs of Hallownest, but not quite the same. Where did these empty little wanderers come from?",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/e/e9/Statue_Broken_Vessel.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/0/05/Broken_Vessel.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/3/30/B_Broken_Vessel-2.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/4/47/Broken_Vessel_Stagger.png"
+      },
+      "dreamDialoguesEncountered": [
+        "..."
+      ],
+      "floor": "lower",
+      "category": "standard",
+      "versionGroup": "alternate-04",
+      "versionOrder": 1
+    },
+    {
+      "id": 15,
+      "name": "Lost Kin",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Lost god of the Abyss",
+      "plinthInscription": "I sleep in the deep caves below the world",
+      "journalEncountered": "Shattered corpse, reanimated by infected parasites.",
+      "journalCompleted": "The shape of this creature... I have seen something like it before. More than once, perhaps. It looks a little like the bugs of Hallownest, but not quite the same. Where did these empty little wanderers come from?",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/e/e9/Statue_Broken_Vessel.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/9/9d/Lost-Kin.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/6/63/Broken_Vessel_before_reanimation.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/4/47/Broken_vessel_dead.png"
+      },
+      "dreamDialoguesEncountered": [
+        "..."
+      ],
+      "floor": "lower",
+      "category": "dream_variant",
+      "versionGroup": "alternate-04",
+      "versionOrder": 2
+    },
+    {
+      "id": 16,
+      "name": "Nosk",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": 7,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Everchanging god of the faceless",
+      "plinthInscription": "I wait patiently in a dark nest of predators",
+      "journalEncountered": "Mimics the shape of other creatures to lure prey to its lair.",
+      "journalCompleted": "In the deepest darkness, there are beasts who wear faces stolen from your memories and pluck at the strings in your heart. Know yourself, and stay strong.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/5/52/Statue_Nosk.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/3/39/Nosk_idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/a/a8/B_Nosk.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/a/a8/B_Nosk.png"
+      },
+      "dreamDialoguesEncountered": [
+        "..."
+      ],
+      "floor": "lower",
+      "category": "standard",
+      "versionGroup": "alternate-05",
+      "versionOrder": 1
+    },
+    {
+      "id": 17,
+      "name": "Winged Nosk",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Everchanging god of the faceless",
+      "plinthInscription": "I wait patiently in a dark nest of predators",
+      "journalEncountered": "Mimics the shape of other creatures to lure prey to its lair.",
+      "journalCompleted": "In the deepest darkness, there are beasts who wear faces stolen from your memories and pluck at the strings in your heart. Know yourself, and stay strong.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/5/52/Statue_Nosk.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/3/39/Nosk_idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/a/a8/B_Nosk.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/a/a8/B_Nosk.png"
+      },
+      "dreamDialoguesEncountered": [
+        "..."
+      ],
+      "floor": "lower",
+      "category": "pantheonist",
+      "versionGroup": "alternate-05",
+      "versionOrder": 2
+    },
+    {
+      "id": 18,
+      "name": "The Collector",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": 3,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Joyful god of protection",
+      "plinthInscription": "I lurk at the peak of a forsaken tower",
+      "journalEncountered": "Dark figure locked inside the Tower of Love. Preserves Hallownest's creatures in glass jars with particular attention given to Grubs.",
+      "journalCompleted": "A shadow that sometimes flits through the caverns, making strange noises to itself. I've never seen it clearly so I have no idea what type of creature it is.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/d/db/Statue_Collector.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/d/db/The_Collector_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/d/d5/B_Collector.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/b/bf/The_Collector_Stagger.png"
+      },
+      "dreamDialoguesEncountered": [
+        "My love! My love! Protected at last!",
+        "A safe space, for you! And you! And you!",
+        "It must be saved!"
+      ],
+      "floor": "lower",
+      "category": "standard"
+    },
+    {
+      "id": 19,
+      "name": "God Tamer",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": 4,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Gallant god of the arena",
+      "plinthInscription": "I wait, weapon in hand, within the colosseum",
+      "journalEncountered": "Veteran warrior of the Colosseum of Fools. Fights by the side of creatures she has trained.",
+      "journalCompleted": "Some hunters train beasts to join them in chasing down prey. I tried it once, but couldn't resist the urge to test my companion's strength against mine.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/f/f0/Statue_God_Tamer.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/d/d3/B_God_Tamer.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/e/ed/God_Tamer_Tamer.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/6/63/God_Tamer_Beast.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...Light...Danger...",
+        "...Safe...Dark...",
+        "...Hungry...Hungry...",
+        "...Scared...",
+        "...Eat...When...",
+        "...Kill...Hurt...",
+        "...Away. Away...",
+        "...Pain..."
+      ],
+      "dreamDialoguesCompleted": [
+        "Get away from me!",
+        "Your smell...Kill you...",
+        "...Where is it...?",
+        "That sweet smell...Burns...",
+        "I can't....Wake up...",
+        "You want....To hurt me?",
+        "I'm not...Dead...",
+        "Am I...Sleeping?",
+        "...Light...The light...",
+        "I'll kill you!"
+      ],
+      "floor": "lower",
+      "category": "standard"
+    },
+    {
+      "id": 20,
+      "name": "Crystal Guardian",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": 2,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Shining god of greed",
+      "plinthInscription": "I rest amongst crystals and strange machinery",
+      "journalEncountered": "Heavyset miner of the Crystal Peak overcome by crystal growth. Can discharge blazing beams of light from its crystallised limbs.",
+      "journalCompleted": "How does the world look to this creature, gazing out from within its crystal prison? Does it see only light? Is that what drives it into a frenzy?",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/e/e0/Statue_Crystal_Guardian.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/a/a4/Crystal_Guardian_idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/0/02/B_Crystal_Guardian.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/5/59/Crystal_Guardian_Unmasked.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...Tired... So long...",
+        "...My light... My rest...",
+        "...Shining... I am the light..."
+      ],
+      "floor": "lower",
+      "category": "standard",
+      "versionGroup": "alternate-06",
+      "versionOrder": 1
+    },
+    {
+      "id": 21,
+      "name": "Enraged Guardian",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Shining god of greed",
+      "plinthInscription": "I rest amongst crystals and strange machinery",
+      "journalEncountered": "Heavyset miner of the Crystal Peak overcome by crystal growth. Can discharge blazing beams of light from its crystallised limbs.",
+      "journalCompleted": "How does the world look to this creature, gazing out from within its crystal prison? Does it see only light? Is that what drives it into a frenzy?",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/0/03/Statue_Enraged_Guardian.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/0/02/B_Crystal_Guardian.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/0/02/B_Crystal_Guardian.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/5/59/Crystal_Guardian_Unmasked.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...Die...Leave...Die...",
+        "...Kill it...KILL IT..."
+      ],
+      "floor": "lower",
+      "category": "standard_variant",
+      "versionGroup": "alternate-06",
+      "versionOrder": 2
+    },
+    {
+      "id": 22,
+      "name": "Uumuu",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": 8,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Uncanny god of knowledge",
+      "plinthInscription": "I sleep submerged in the depths of the archive",
+      "journalEncountered": "Intelligent being that guards the inner chamber of the Teacher's Archives.",
+      "journalCompleted": "The canyon below us, the one thick with fog and crackling with strange energy... a Hunter can lose their senses down there. Be careful... strange and unnatural things lurk there.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/e/e3/Statue_Uumuu.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/4/49/B_Uumuu.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/4/49/B_Uumuu.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/4/48/Uumuu_Deflated.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...DO NOT DESPAIR...",
+        "...DO NOT SACRIFICE...",
+        "...LIGHT...FOR...MONOMON..."
+      ],
+      "floor": "lower",
+      "category": "standard"
+    },
+    {
+      "id": 23,
+      "name": "Traitor Lord",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Treacherous god of anger",
+      "plinthInscription": "I defile the gardens of false royalty",
+      "journalEncountered": "Deposed Lord of the Mantis tribe. Embraced the infection and turned against his sisters.",
+      "journalCompleted": "I have felt that desire. The desire to take the infection into myself. To become stronger, more powerful... these thoughts haunt my dreams during the darkest times. A false hope, but it can burn so brilliantly in one's mind.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/d/d2/Statue_Traitor_Lord.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/2/2c/B_Traitor_Lord.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/1/1e/Traitor_Lord_Idle.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/e/e3/Cloth_Traitor_Lord_Corpses.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...Outcast...Survive...Kill...",
+        "...Intruder...Destroy...",
+        "Our lands now..."
+      ],
+      "floor": "lower",
+      "category": "standard"
+    },
+    {
+      "id": 24,
+      "name": "Grey Prince Zote",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": 7,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "False god conjured by the lonely",
+      "plinthInscription": "I serve my Queen inside her dreams",
+      "journalEncountered": "Figment of an obsessed mind. Lacks grace but becomes stronger with every defeat.",
+      "journalCompleted": "\"My love, any creature who could bear to be away from you, who would willingly leave you behind or say unkind things to you... Pah! Lowly maggots, not worthy of standing in your glorious shadow!\"\n\nShe felt her cold body grow warm, a sensation she had almost forgotten...\n\n- 'The Grey Prince' Chapter 112",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/a/a2/Statue_Zote.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/5/5a/Grey_Prince_Zote_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/1/17/B_Grey_Prince_Zote.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/c/c6/Grey_Prince_Zote_Stagger.png"
+      },
+      "dreamDialoguesEncountered": [
+        "My Queen... I do it all for you!",
+        "I love her more!",
+        "Dark... Light... They're nothing compared to her!!",
+        "I'll kill you quickly... I must tend to my Queen!",
+        "Jealous fool! You stand no chance!"
+      ],
+      "floor": "lower",
+      "category": "dream_variant"
+    },
+    {
+      "id": 25,
+      "name": "Soul Warrior",
+      "pantheonOrder": {
+        "pantheon1": 8,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Haunted god of the sanctum",
+      "plinthInscription": "I haunt the halls of a sanctum",
+      "journalEncountered": "Learned bug, wielding a refined pinblade. Enhances its combat prowess with harvested soul.",
+      "journalCompleted": "Where these strange warriors go, whispers follow them. Not only are they skilled with a nail, they can also use some strange power to shift suddenly from place to place. Stay on guard.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/f/f5/Statue_Soul_Warrior.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/e/eb/Soul_Warrior_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/0/0c/B_Soul_Warrior.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/0/0c/B_Soul_Warrior.png"
+      },
+      "dreamDialoguesEncountered": [
+        "This soul...Is it my own?",
+        "...This power...What did it cost?",
+        "These skills...No training I recall..."
+      ],
+      "floor": "higher",
+      "category": "standard"
+    },
+    {
+      "id": 26,
+      "name": "Soul Master",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": 3,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Covetous god of soul",
+      "plinthInscription": "Immortal, I rule the Sanctum",
+      "journalEncountered": "Head of the Soul Sanctum. Hoarded soul hoping to stave off Hallownest's affliction, but eventually became intoxicated by its power.",
+      "journalCompleted": "The bugs of Hallownest tried all kinds of tricks and rituals and prayers to rid themselves of the infection. But to no avail! Perhaps the infection came from somewhere deep inside of them that they could not escape.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/6/6a/Statue_Soul_Master.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/0/0d/Soul_Master_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/7/72/B_Soul_Master.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/4/40/Soul_Master_Stagger.png"
+      },
+      "dreamDialoguesEncountered": [
+        "The King falls, but I live forever!",
+        "My dreams are eternal and so am I!",
+        "I can hear it...The whispering of their souls..."
+      ],
+      "floor": "higher",
+      "category": "standard",
+      "versionGroup": "alternate-07",
+      "versionOrder": 1
+    },
+    {
+      "id": 27,
+      "name": "Soul Tyrant",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Covetous god of soul",
+      "plinthInscription": "Immortal, I rule the Sanctum",
+      "journalEncountered": "Head of the Soul Sanctum. Hoarded soul hoping to stave off Hallownest's affliction, but eventually became intoxicated by its power.",
+      "journalCompleted": "The bugs of Hallownest tried all kinds of tricks and rituals and prayers to rid themselves of the infection. But to no avail! Perhaps the infection came from somewhere deep inside of them that they could not escape.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/6/6a/Statue_Soul_Master.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/0/01/Boss_soul_master.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/7/72/B_Soul_Master.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/d/dc/Soul-Tyrant.png"
+      },
+      "dreamDialoguesEncountered": [
+        "You promised I would live forever!",
+        "Did their souls bring me closer to the light?",
+        "That voice...Was it never there...?"
+      ],
+      "dreamDialoguesCompleted": [
+        "In my dreams I could see it. The Kingdom's salvation, the cure for the plague... the answer was in the soul that animates our bodies. But the King... why?! He opposed everything I did... His jealousy... his madness... by standing against me he robbed me of my immortality! Now the King and his Kingdom are dead... but I... will live forever."
+      ],
+      "floor": "higher",
+      "category": "dream_variant",
+      "versionGroup": "alternate-07",
+      "versionOrder": 2
+    },
+    {
+      "id": 28,
+      "name": "Dung Defender",
+      "pantheonOrder": {
+        "pantheon1": 7,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Kindly god of bravery and honour",
+      "plinthInscription": "I protect the pipeways of the kingdom",
+      "journalEncountered": "Skilled combatant living at the heart of the Waterways. Assails intruders with balls of compacted dung.",
+      "journalCompleted": "Fighting for 'honour', or for 'loyalty'... you may as well be fighting for dust. If you want to kill, do it for your own sake. That is the nature of a true Hunter.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/1/10/Statue_Dung_Defender.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/7/76/Dung_Defender_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/d/d3/Boss_dung_defender.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/8/8e/Dung_Defender_Stagger.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...Isma... So strong... Teach me...",
+        "Where will the line of Hallownest's Great Knights end? With me? Can such a thing be passed on?"
+      ],
+      "floor": "higher",
+      "category": "standard",
+      "versionGroup": "alternate-08",
+      "versionOrder": 1
+    },
+    {
+      "id": 29,
+      "name": "White Defender",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Kindly god of bravery and honour",
+      "plinthInscription": "I protect the pipeways of the kingdom",
+      "journalEncountered": "Skilled combatant living at the heart of the Waterways. Assails intruders with balls of compacted dung.",
+      "journalCompleted": "Fighting for 'honour', or for 'loyalty'... you may as well be fighting for dust. If you want to kill, do it for your own sake. That is the nature of a true Hunter.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/1/10/Statue_Dung_Defender.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/4/4d/White_defender_idle.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/a/a7/B_White_Defender.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/e/e2/White_Defender_without_Essence.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Hegemol... I miss your humour...",
+        "Ze'mer... I miss your stories...",
+        "Dryya... I miss your wisdom...",
+        "Isma... I miss.. I miss you...",
+        "Your Majesty... Have faith in me!"
+      ],
+      "dreamDialoguesCompleted": [
+        "My friends... I will protect our dear Kingdom. Have faith in me!",
+        "We will all meet again. I promise it...",
+        "My King... I believe in you. I believe in Hallownest! My devotion will never falter...",
+        "My King... Hallownest will be reborn! Glorious and bright! Just as it always was...",
+        "My King... We will all be together once more...",
+        "How funny that I see you in my dreams too, little one. Your noble bearing reminds me of our dear King. When he returns, I'll ask him if you can become a Knight! What jolly adventures we will have..."
+      ],
+      "floor": "higher",
+      "category": "dream_variant",
+      "versionGroup": "alternate-08",
+      "versionOrder": 2
+    },
+    {
+      "id": 30,
+      "name": "Watcher Knights",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Sentinel gods of the spire",
+      "plinthInscription": "We lie dormant, guarding the Spire's peak",
+      "journalEncountered": "Discarded shell of a Watcher Knight, re-animated by a swarm of infected flies.",
+      "journalCompleted": "When these silent warriors fall in battle, their bodies split open and strange bugs come flying out. I wonder, what will come flying out of me when I die? Will my hopes and fears drift away into the darkness?",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/3/39/Statue_Watcher_Knights.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/1/1c/Watcher_Knight.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/8/87/B_Watcher_Knight.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/7/70/Watcher_Knight_Unanimated.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Defend...Seal...",
+        "Light...Full...",
+        "...Strong husk..."
+      ],
+      "floor": "higher",
+      "category": "standard"
+    },
+    {
+      "id": 31,
+      "name": "No Eyes",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Dreamborn god of fear and relief",
+      "plinthInscription": "I lie dreaming in a silent sanctuary",
+      "journalEncountered": "Lingering dream of a fallen warrior. Disappeared during the plague.",
+      "journalCompleted": "They're coming...\n\nWhat's inside of you...\n\nStrip it out!\n\n- No Eyes",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/a/a3/Statue_No_Eyes.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/3/37/No_Eyes_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/3/3b/B_No_Eyes.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/0/0e/No_Eyes_without_Essence.png"
+      },
+      "dreamDialoguesEncountered": [
+        "My child... can you still see? Please, don't hurt me.",
+        "Can't sleep... with your eyes open, little one. Can't dream... if you're still breathing, little one.",
+        "Precious children... you speak such loathsome things as you sleep... your claws scratch and scrape...",
+        "Precious children, a monster has come for us in the dark...Will you sing for me?"
+      ],
+      "dreamDialoguesCompleted": [
+        "One by one... their eyes closed at last. I felt it... a warm stillness falling over us.",
+        "I'm sorry I was frightened of you. You were always protecting us, even when we couldn't see you.",
+        "Take us there, please. A place where light can not haunt us, a place without dreams...Please..."
+      ],
+      "floor": "higher",
+      "category": "dream_warrior"
+    },
+    {
+      "id": 32,
+      "name": "Marmu",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": 6,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Dreamborn god of gardens",
+      "plinthInscription": "I lie dreaming patiently in a garden",
+      "journalEncountered": "Lingering dream of a fallen warrior. Protector of the Queen's Gardens.",
+      "journalCompleted": "If you believe in something as hard as you can, with your eyes shut tight... eventually it will come true!\n\n- Marmu",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/e/e7/Statue_Marmu.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/8/84/Marmu_without_Essence.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/e/e8/B_Marmu.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/8/84/Marmu_without_Essence.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Oh! The Queen! The Queen is coming! I've been waiting so long, and now she's almost here! I feel like I'm about to burst!",
+        "I've kept it safe, this sacred garden! I've kept it safe for all this time, and soon the Queen will return and teach me to fly!",
+        "Shall we wait together, stranger? Shall we play together?"
+      ],
+      "dreamDialoguesCompleted": [
+        "Oh, stranger... you're strong. Much stronger than me...",
+        "I've been waiting a long time, stranger. I've been fighting a long time, stranger.",
+        "I'm very, very tired! The Queen will be here soon, and I just need to sleep a little.",
+        "Wake me when the Queen arrives, stranger. Perhaps the Queen will teach us both to fly, stranger!",
+        "That... would be fun... wouldn't it...?"
+      ],
+      "floor": "higher",
+      "category": "dream_warrior"
+    },
+    {
+      "id": 33,
+      "name": "Xero",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": 1,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Dreamborn god of faith and betrayal",
+      "plinthInscription": "I lie dreaming amongst peaceful graves",
+      "journalEncountered": "Lingering dream of a fallen warrior. Executed for crimes against the King.",
+      "journalCompleted": "A life defined by tragedy and triumph. A death marred by sorrow and regret. A spirit burdened by sins and memories. Better to wander the world than be cursed with glory.\n\n- Xero",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/c/c5/Statue_Xero.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/6/65/Xero_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/e/ed/B_Xero.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/a/a8/Xero_without_Essence.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Stop there! Those who try to leave this kingdom are cursed. Better to rest here, until time itself sleeps.",
+        "Hope and freedom. I thought that strength alone could grant me these things. In my dreams I would cut that plague with my nails, and then I turned my weapons upon the King.",
+        "When I awoke in this sacred place, I began to understand. Those who hope are already doomed.",
+        "Do you still hope, wanderer? Will you flee? Or will you raise your weapon and doom us both?"
+      ],
+      "dreamDialoguesCompleted": [
+        "Ah... I can see now. Those who turn against the King are doomed as soon as they raise their weapon.",
+        "Do not call me a traitor. Simply call me a fool.",
+        "I know you will not flee. Wherever you go... I will be watching."
+      ],
+      "floor": "higher",
+      "category": "dream_warrior"
+    },
+    {
+      "id": 34,
+      "name": "Markoth",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Dreamborn god of meditation and isolation",
+      "plinthInscription": "I lie dreaming at the edge of the world",
+      "journalEncountered": "Lingering dream of a fallen warrior. Only member of his forgotten tribe to take up a weapon.",
+      "journalCompleted": "May your efforts lead you somewhere worthy.\n\n- Markoth",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/c/cf/Statue_Markoth.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/5/53/Markoth_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/6/6b/B_Markoth.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/1/10/Markoth_without_Essence.png"
+      },
+      "dreamDialoguesEncountered": [
+        "You have come a long way, just to die here at the edge of the world.",
+        "No, do not speak. I have heard thousands and thousands of empty words from those like you. Your pride, your desires, your desperation... you will take these things with you once I strike you down.",
+        "Raise your weapon then, and die like those who came before you."
+      ],
+      "dreamDialoguesCompleted": [
+        "Never... have I been defeated in combat.",
+        "I can... see myself there, still sleeping. How long have I been hidden here?",
+        "Here at the edge of the world, no-one could find me... except you.",
+        "Warriors, knights, kings, even time itself... they have no power over me. Only you.",
+        "You are the darkness... come to consume me."
+      ],
+      "floor": "higher",
+      "category": "dream_warrior"
+    },
+    {
+      "id": 35,
+      "name": "Galien",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": 6,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Dreamborn god of heroic hearts",
+      "plinthInscription": "I lie dreaming in darkness, surrounded by predators",
+      "journalEncountered": "Lingering dream of a fallen warrior. Trained in the wilds bordering the kingdom, hoping to become a Knight.",
+      "journalCompleted": "A Knight strives not only to protect the land and its people, but the hopes and dreams of the kingdom.\n\n- Galien",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/c/c7/Statue_Galien.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/8/89/Galien_without_Essence.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/9/96/B_Galien.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/8/89/Galien_without_Essence.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Hoh, a fellow warrior, out here? I thought I was the only one brave enough and strong enough to survive in this foul, forgotten pit.",
+        "I am Galien, the strongest warrior in Hallownest! I came to this monstrous place to test my strength. No doubt you wish to test your might as well, hmm?",
+        "Yes, you and I are a rare breed, quite unlike this poor fellow who has fallen before us. The world is not kind to the weak, I fear.",
+        "So then... shall we do battle? Let us test our strength in joyful combat!"
+      ],
+      "dreamDialoguesCompleted": [
+        "Unbelievable... I am defeated at last! So this is what it feels like to be bested...",
+        "Still though, I am strong, am I not? When you see our King, surely you'll tell him of my valour...?",
+        "Yes... he sent you here to test me, didn't he? I knew he had not forgotten brave Galien.",
+        "I am ready... to join you now. Brothers, you and I. Let us leave this place...",
+        "...together..."
+      ],
+      "floor": "higher",
+      "category": "dream_warrior"
+    },
+    {
+      "id": 36,
+      "name": "Gorb",
+      "pantheonOrder": {
+        "pantheon1": 6,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Dreamborn god of the beyond",
+      "plinthInscription": "I lie dreaming at a wind-blasted peak",
+      "journalEncountered": "Lingering dream of a fallen warrior. A mysterious life-form that claimed to contain all of the world's knowledge inside of its distended brain.",
+      "journalCompleted": "I am Gorb!\n\n- Gorb",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/5/53/Statue_Gorb.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/b/be/Gorb_without_Essence.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/6/6c/B_Gorb.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/b/be/Gorb_without_Essence.png"
+      },
+      "dreamDialoguesEncountered": [
+        "I am Gorb!",
+        "Bow! Bow bow bow bow to Gorb!",
+        "The great mind! I am Gorb!",
+        "Ascend! Ascend! Ascend ascend ascend with Gorb!"
+      ],
+      "dreamDialoguesCompleted": [
+        "I... am Gorb!",
+        "The great mind... the pain! Ascend! Ascend!",
+        "I... I am..."
+      ],
+      "floor": "higher",
+      "category": "dream_warrior"
+    },
+    {
+      "id": 37,
+      "name": "Elder Hu",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": 2,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Dreamborn god of travellers and sages",
+      "plinthInscription": "I lie dreaming in the wastes",
+      "journalEncountered": "Lingering dream of a fallen warrior. Travelled the world tending to those affected by the plague.",
+      "journalCompleted": "Never forget what once was lost, yet do not let it tie you down.\n\n- Elder Hu",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/6/6a/Statue_Elder_Hu.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/8/8f/Elder_Hu_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/e/ed/B_Elder_Hu.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/2/27/Elder_Hu_without_Essence.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Wait, child! Why have you come here? Have you come to tame this savage, ruined land?",
+        "Many have come to purify this place, but all who dwell here are eventually consumed.",
+        "Yes, even the wild bugs lurking below us. They were once proud like you, but now they are only monsters.",
+        "Beware dreams of glory, child. Turn back, and do not return."
+      ],
+      "dreamDialoguesCompleted": [
+        "My mind... it clears. Have we been... sleeping, child?",
+        "Aah... I remember. Those proud lords... were they truly monsters? I remember their eyes now... bright and clear. Why then did I fear them so?",
+        "If there was madness in that village, it was I who brought it. They were right to cast me out.",
+        "When I attacked, they were right to...",
+        "They were right to kill...",
+        "To kill... me...?",
+        "...aah."
+      ],
+      "floor": "higher",
+      "category": "dream_warrior"
+    },
+    {
+      "id": 38,
+      "name": "Brothers Oro & Mato",
+      "pantheonOrder": {
+        "pantheon1": 10,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Loyal brother gods of the nail",
+      "plinthInscription": "Together we stand at a Pantheon's peak",
+      "journalEncountered": "Brothers of the nail, trained in combat by the Great Nailsage.",
+      "journalCompleted": "\"Gods by toil and nail bound,\nBrothers sworn to guard the weak,\nMasters of the sacred ground,\nHelp Us find the God We seek!\"\n\n- Prayer to the Masters",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/4/41/Statue_Brothers_Oro_Mato.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/5/52/Nailmaster_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/d/d1/B_Oro_%26_Mato.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/4/4e/Oro.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Whatever it takes... I'll prove myself!",
+        "My path is mine alone...",
+        "Brothers always fight together!",
+        "Don't leave me behind!"
+      ],
+      "floor": "higher",
+      "category": "pantheonist"
+    },
+    {
+      "id": 39,
+      "name": "Paintmaster Sheo",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": 10,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Talented god of artists and creators",
+      "plinthInscription": "I hone my craft at a Pantheon's peak",
+      "journalEncountered": "Skilled and respected master of the nail. Always eager to learn new things.",
+      "journalCompleted": "\"O God inspired, master of arts,\nWhose works shall eternal endure,\nPeer beyond Our minds and hearts,\nReveal to Us the God most pure!\"\n\n- Prayer to the Artist",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/c/c0/Statue_Paintmaster_Sheo.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/9/96/B_Paintmaster_Sheo.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/7/75/Nailmaster_Sheo.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/e/e3/Paintmaster_Sheo_Stagger.png"
+      },
+      "dreamDialoguesEncountered": [
+        "What is a god, if not an artist?",
+        "It's the greatest power, isn't it?",
+        "Are we all seeking something different?"
+      ],
+      "floor": "higher",
+      "category": "pantheonist"
+    },
+    {
+      "id": 40,
+      "name": "Great Nailsage Sly",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": 10,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Cunning god of opportunity",
+      "plinthInscription": "I await you at a Pantheon's peak",
+      "journalEncountered": "Legendary sage of the nail arts and, recently, merchant of some success.",
+      "journalCompleted": "\"Sagely God of the cunning and bold,\nSharpen Our nails and show Us the odds,\nO greatest of masters, We wish to behold,\nThat one still greater, the God of Gods!\"\n\n- Prayer to the Sage",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/0/00/Statue_Great_Nailsage_Sly.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/2/26/Great_Nailsage_Sly_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/e/ea/B_Great_Nailsage_Sly.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/e/e9/Great_Nailsage_Sly_Stagger.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Remember... you are brothers...",
+        "Point your nail at the thing you seek!",
+        "Dreams of glory..."
+      ],
+      "floor": "higher",
+      "category": "pantheonist"
+    },
+    {
+      "id": 41,
+      "name": "Pure Vessel",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Mighty god of nothingness",
+      "plinthInscription": "This empty god stands at a Pantheon's peak",
+      "journalEncountered": "Fully grown Vessel, carrying the plague's heart within its body.",
+      "journalCompleted": "The old King of Hallownest... he must have been desperate to save his crumbling little world. The sacrifices he imposed on others... all for nothing.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/5/5d/Statue_Pure_Vessel.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/8/88/Armoured_Vessel.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/e/e4/B_Pure_Vessel.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/3/3f/Pure_Vessel_Stagger.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Do not think...",
+        "Do not speak...",
+        "Do not hope...",
+        "Do not...",
+        "..."
+      ],
+      "floor": "higher",
+      "category": "pantheonist"
+    },
+    {
+      "id": 42,
+      "name": "Troupe Master Grimm",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": 5,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Travelling god of the troupe",
+      "plinthInscription": "I await the lighting of the lantern",
+      "journalEncountered": "Master of the Grimm Troupe.",
+      "journalCompleted": "\"Through dream I travel, at lantern's call,\nTo consume the flames of a kingdom's fall.\"\n\n- Grimm",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/5/50/Statue_Grimm.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/b/ba/Grimm_Idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/6/6b/Grimm_Sleeping.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/0/0a/Grimm_Bow_Godseeker.png"
+      },
+      "dreamDialoguesEncountered": [
+        "The Flame...",
+        "The Ritual...",
+        "The Troupe...",
+        "How grand a stage!",
+        "A charming ritual... a pleasure!",
+        "An honour, Seeker, to attend your call!"
+      ],
+      "dreamDialoguesCompleted": [
+        "Masterful! Even a vessel discarded bears fierce strength.",
+        "Fine craft dear Wyrm, and perfect tool to prolong the heart of Grimm."
+      ],
+      "floor": "higher",
+      "category": "standard",
+      "versionGroup": "alternate-09",
+      "versionOrder": 1
+    },
+    {
+      "id": 43,
+      "name": "Nightmare King Grimm",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Travelling god of the troupe",
+      "plinthInscription": "I await the lighting of the lantern",
+      "journalEncountered": "Master of the Grimm Troupe.",
+      "journalCompleted": "\"Through dream I travel, at lantern's call,\nTo consume the flames of a kingdom's fall.\"\n\n- Grimm",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/5/50/Statue_Grimm.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/9/95/Nightmare_King_without_Essence.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/0/09/B_Nightmare_King.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/c/c9/Grimm_Nightmare_King_Grimm_Legs.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Heart of Flame...",
+        "In dreams... Born anew...",
+        "Power... Fear..."
+      ],
+      "dreamDialoguesCompleted": [
+        "Gods... bound by ritual...",
+        "Deepest power... the Heart...",
+        "Scattered lands... Nightmare binds all..."
+      ],
+      "floor": "higher",
+      "category": "dream_variant",
+      "versionGroup": "alternate-09",
+      "versionOrder": 2
+    },
+    {
+      "id": 44,
+      "name": "Absolute Radiance",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Forgotten god of light",
+      "plinthInscription": "",
+      "journalEncountered": "The light, forgotten.",
+      "journalCompleted": "The plague, the infection, the madness that haunts the corpses of Hallownest... the light that screams out from the eyes of this dead Kingdom. What is the source? I suppose mere mortals like myself will never understand.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/1/1f/Npc_mapper.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/1/1f/Npc_mapper.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/1/1f/Npc_mapper.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/1/1f/Npc_mapper.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...ANCIENT ENEMY...",
+        "...I DO NOT FEAR YOU...",
+        "...LET ME BE FREE...",
+        "...I WILL NOT BE FORGOTTEN...",
+        "...DAWN WILL BREAK...",
+        "...THE LIGHT CANNOT BE CONSUMED..."
+      ],
+      "floor": "extra",
+      "category": "dream_variant"
+    },
+    {
+      "id": 45,
+      "name": "Ancient Aspid",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null
+      },
+      "statueTitle": "Ancient God of Forgotten Skies",
+      "plinthInscription": "I lie dormant near the edge of Pale King's domain.",
+      "journalEncountered": "Perhaps the ancestor of the Aspid species, the Ancient Aspid embodies unparalleled power and lethality. Yet, its most remarkable legacy persists through its unbroken lineage to this very age.",
+      "journalCompleted": "If the essence of existence is where simple survival reigns supreme, perhaps most of us are doomed from the start.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/d/d9/Mod_Ancient_Aspid_Statue.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/a/a9/Mod_Ancient_Aspid_journal.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/2/21/Mod_Ancient_Aspid_idle.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/a/a9/Mod_Ancient_Aspid_journal.png"
+      },
+      "dreamDialoguesEncountered": [
+        "fhiJ6Hmm7"
+      ],
+      "floor": "extra",
+      "category": "dream_variant"
+    }
+  ],
+  "textSchema": {
+    "journal": "journalEncountered / journalCompleted",
+    "dreamDialogues": "dreamDialoguesEncountered / dreamDialoguesCompleted",
+    "note": "Dream dialogue groups are separated; the divider is only shown when both groups contain lines."
+  }
+}
