@@ -1,6 +1,12 @@
 {
   "version": 12,
   "coverageVersion": 1,
+  "bonusGroups": {
+    "solo": 12,
+    "pale": 5,
+    "duo": 5,
+    "other": 5
+  },
   "imageSchema": [
     "silhouette",
     "idle",
@@ -16,7 +22,8 @@
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 2,
+        "championsCall": null
       },
       "statueTitle": "Slumbering god of fertility",
       "plinthInscription": "I sleep amongst winding roads",
@@ -44,7 +51,8 @@
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 1,
+        "championsCall": null
       },
       "statueTitle": "Vicious god of territories",
       "plinthInscription": "I keep guard above a verdant land",
@@ -72,7 +80,8 @@
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 9,
+        "championsCall": null
       },
       "statueTitle": "Lonely god of the nest",
       "plinthInscription": "I call out to no one, hidden by roads and highways",
@@ -100,7 +109,8 @@
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 3,
+        "championsCall": null
       },
       "statueTitle": "Angry god of the downtrodden",
       "plinthInscription": "I protect the weak in the heart of the crossroads",
@@ -135,8 +145,9 @@
         "pantheon1": null,
         "pantheon2": null,
         "pantheon3": null,
-        "pantheon4": null,
-        "pantheon5": null
+        "pantheon4": 6,
+        "pantheon5": 39,
+        "championsCall": null
       },
       "statueTitle": "Baleful god of regrets",
       "plinthInscription": "I protect the weak in the heart of the crossroads",
@@ -172,7 +183,8 @@
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 5,
+        "championsCall": null
       },
       "statueTitle": "God protector of a fading land",
       "plinthInscription": "I watch over lush pathways and distant ash-swept graves",
@@ -205,7 +217,8 @@
         "pantheon2": null,
         "pantheon3": 9,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 30,
+        "championsCall": null
       },
       "statueTitle": "God protector of a fading land",
       "plinthInscription": "I watch over lush pathways and distant ash-swept graves",
@@ -213,7 +226,7 @@
       "journalCompleted": "I have seen this nimble little creature. I thought her prey and pounced at her, but with a flash she stabbed me with her flying stinger and darted away. Could she be... a Hunter?",
       "images": {
         "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/e/ec/Statue_Hornet_Sentinel.png",
-        "idle": "https://cdn.wikimg.net/en/hkwiki/images/d/da/Hornet_Beast%27s_Den.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/8/89/B_Hornet.png",
         "journal": "https://cdn.wikimg.net/en/hkwiki/images/8/89/B_Hornet.png",
         "staggered": "https://cdn.wikimg.net/en/hkwiki/images/3/37/Hornet_Stagger.png"
       },
@@ -238,7 +251,8 @@
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 4,
+        "championsCall": null
       },
       "statueTitle": "Restless god of those who band together",
       "plinthInscription": "Together we hunt in paths overgrown with green",
@@ -246,7 +260,7 @@
       "journalCompleted": "There is strength in numbers, yes, but these creatures never had much strength to begin with. Cut through their trickery!",
       "images": {
         "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/c/c1/Statue_Massive_Moss_Charger.png",
-        "idle": "https://cdn.wikimg.net/en/hkwiki/images/6/63/B_Massive_Moss_Charger.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/5/56/B_Moss_Charger.png",
         "journal": "https://cdn.wikimg.net/en/hkwiki/images/6/63/B_Massive_Moss_Charger.png",
         "staggered": "https://cdn.wikimg.net/en/hkwiki/images/e/ee/Moss_Charger_Mossless.png"
       },
@@ -261,7 +275,9 @@
         "...Pain..."
       ],
       "floor": "lower",
-      "category": "standard"
+      "category": "standard",
+      "versionGroup": "alternate-12",
+      "versionOrder": 1
     },
     {
       "id": 9,
@@ -271,7 +287,8 @@
         "pantheon2": 8,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 17,
+        "championsCall": null
       },
       "statueTitle": "Alluring god of motherhood",
       "plinthInscription": "I lie within a maze of pipes",
@@ -299,7 +316,8 @@
         "pantheon2": 5,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": null,
+        "championsCall": null
       },
       "statueTitle": "Noble sister gods of combat",
       "plinthInscription": "We watch over a village of warriors",
@@ -323,20 +341,21 @@
     },
     {
       "id": 11,
-      "name": "Sisters of Battle",
+      "name": "Mantis Lords II",
       "pantheonOrder": {
         "pantheon1": null,
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 15,
+        "championsCall": null
       },
       "statueTitle": "Noble sister gods of combat",
       "plinthInscription": "We watch over a village of warriors",
       "journalEncountered": "Leaders of the Mantis tribe and its finest warriors. They bear thin nail-lances and attack with blinding speed.",
       "journalCompleted": "The Mantis tribe and the bugs of old Hallownest had no love for each other. The Mantises outlived their rivals though, and their civilisation still stands.",
       "images": {
-        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/3/37/Statue_Mantis_Lords.png",
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/3/38/Banner_Sisters_of_Battle.png",
         "idle": "https://cdn.wikimg.net/en/hkwiki/images/e/e2/Mantis_Lord_Single.png",
         "journal": "https://cdn.wikimg.net/en/hkwiki/images/d/d6/B_Mantis_Lords.png",
         "staggered": "https://cdn.wikimg.net/en/hkwiki/images/e/e2/Boss_mantis_lords.png"
@@ -359,7 +378,8 @@
         "pantheon2": 4,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 14,
+        "championsCall": null
       },
       "statueTitle": "Lover gods of faith and devotion",
       "plinthInscription": "Together we are chained in a strange colosseum",
@@ -387,7 +407,8 @@
         "pantheon2": null,
         "pantheon3": 1,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 21,
+        "championsCall": null
       },
       "statueTitle": "Watchful god of duty",
       "plinthInscription": "I guard the heart of the hive for my Queen",
@@ -415,7 +436,8 @@
         "pantheon2": 9,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 18,
+        "championsCall": null
       },
       "statueTitle": "Broken shell of an empty god",
       "plinthInscription": "I sleep in the deep caves below the world",
@@ -442,8 +464,9 @@
         "pantheon1": null,
         "pantheon2": null,
         "pantheon3": null,
-        "pantheon4": null,
-        "pantheon5": null
+        "pantheon4": 2,
+        "pantheon5": 32,
+        "championsCall": null
       },
       "statueTitle": "Lost god of the Abyss",
       "plinthInscription": "I sleep in the deep caves below the world",
@@ -471,7 +494,8 @@
         "pantheon2": 7,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": null,
+        "championsCall": null
       },
       "statueTitle": "Everchanging god of the faceless",
       "plinthInscription": "I wait patiently in a dark nest of predators",
@@ -493,20 +517,21 @@
     },
     {
       "id": 17,
-      "name": "Winged Nosk",
+      "name": "Nosk II",
       "pantheonOrder": {
         "pantheon1": null,
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 28,
+        "championsCall": null
       },
       "statueTitle": "Everchanging god of the faceless",
       "plinthInscription": "I wait patiently in a dark nest of predators",
       "journalEncountered": "Mimics the shape of other creatures to lure prey to its lair.",
       "journalCompleted": "In the deepest darkness, there are beasts who wear faces stolen from your memories and pluck at the strings in your heart. Know yourself, and stay strong.",
       "images": {
-        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/5/52/Statue_Nosk.png",
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/6/66/Banner_Winged_Nosk.png",
         "idle": "https://cdn.wikimg.net/en/hkwiki/images/3/39/Nosk_idle.png",
         "journal": "https://cdn.wikimg.net/en/hkwiki/images/a/a8/B_Nosk.png",
         "staggered": "https://cdn.wikimg.net/en/hkwiki/images/a/a8/B_Nosk.png"
@@ -527,7 +552,8 @@
         "pantheon2": null,
         "pantheon3": 3,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 23,
+        "championsCall": null
       },
       "statueTitle": "Joyful god of protection",
       "plinthInscription": "I lurk at the peak of a forsaken tower",
@@ -555,7 +581,8 @@
         "pantheon2": null,
         "pantheon3": 4,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 24,
+        "championsCall": null
       },
       "statueTitle": "Gallant god of the arena",
       "plinthInscription": "I wait, weapon in hand, within the colosseum",
@@ -600,7 +627,8 @@
         "pantheon2": 2,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 12,
+        "championsCall": null
       },
       "statueTitle": "Shining god of greed",
       "plinthInscription": "I rest amongst crystals and strange machinery",
@@ -629,8 +657,9 @@
         "pantheon1": null,
         "pantheon2": null,
         "pantheon3": null,
-        "pantheon4": null,
-        "pantheon5": null
+        "pantheon4": 1,
+        "pantheon5": 31,
+        "championsCall": null
       },
       "statueTitle": "Shining god of greed",
       "plinthInscription": "I rest amongst crystals and strange machinery",
@@ -659,7 +688,8 @@
         "pantheon2": null,
         "pantheon3": 8,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 27,
+        "championsCall": null
       },
       "statueTitle": "Uncanny god of knowledge",
       "plinthInscription": "I sleep submerged in the depths of the archive",
@@ -686,8 +716,9 @@
         "pantheon1": null,
         "pantheon2": null,
         "pantheon3": null,
-        "pantheon4": null,
-        "pantheon5": null
+        "pantheon4": 4,
+        "pantheon5": 34,
+        "championsCall": null
       },
       "statueTitle": "Treacherous god of anger",
       "plinthInscription": "I defile the gardens of false royalty",
@@ -715,7 +746,8 @@
         "pantheon2": null,
         "pantheon3": 7,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 38,
+        "championsCall": null
       },
       "statueTitle": "False god conjured by the lonely",
       "plinthInscription": "I serve my Queen inside her dreams",
@@ -745,7 +777,8 @@
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 8,
+        "championsCall": null
       },
       "statueTitle": "Haunted god of the sanctum",
       "plinthInscription": "I haunt the halls of a sanctum",
@@ -773,7 +806,8 @@
         "pantheon2": 3,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 13,
+        "championsCall": null
       },
       "statueTitle": "Covetous god of soul",
       "plinthInscription": "Immortal, I rule the Sanctum",
@@ -802,8 +836,9 @@
         "pantheon1": null,
         "pantheon2": null,
         "pantheon3": null,
-        "pantheon4": null,
-        "pantheon5": null
+        "pantheon4": 9,
+        "pantheon5": 36,
+        "championsCall": null
       },
       "statueTitle": "Covetous god of soul",
       "plinthInscription": "Immortal, I rule the Sanctum",
@@ -836,7 +871,8 @@
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 7,
+        "championsCall": null
       },
       "statueTitle": "Kindly god of bravery and honour",
       "plinthInscription": "I protect the pipeways of the kingdom",
@@ -853,7 +889,7 @@
         "Where will the line of Hallownest's Great Knights end? With me? Can such a thing be passed on?"
       ],
       "floor": "higher",
-      "category": "standard",
+      "category": "pale",
       "versionGroup": "alternate-08",
       "versionOrder": 1
     },
@@ -864,8 +900,9 @@
         "pantheon1": null,
         "pantheon2": null,
         "pantheon3": null,
-        "pantheon4": null,
-        "pantheon5": null
+        "pantheon4": 5,
+        "pantheon5": 35,
+        "championsCall": 1
       },
       "statueTitle": "Kindly god of bravery and honour",
       "plinthInscription": "I protect the pipeways of the kingdom",
@@ -873,8 +910,8 @@
       "journalCompleted": "Fighting for 'honour', or for 'loyalty'... you may as well be fighting for dust. If you want to kill, do it for your own sake. That is the nature of a true Hunter.",
       "images": {
         "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/1/10/Statue_Dung_Defender.png",
-        "journal": "https://cdn.wikimg.net/en/hkwiki/images/4/4d/White_defender_idle.png",
-        "idle": "https://cdn.wikimg.net/en/hkwiki/images/a/a7/B_White_Defender.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/4/4d/White_defender_idle.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/a/a7/B_White_Defender.png",
         "staggered": "https://cdn.wikimg.net/en/hkwiki/images/e/e2/White_Defender_without_Essence.png"
       },
       "dreamDialoguesEncountered": [
@@ -904,8 +941,9 @@
         "pantheon1": null,
         "pantheon2": null,
         "pantheon3": null,
-        "pantheon4": null,
-        "pantheon5": null
+        "pantheon4": 8,
+        "pantheon5": 26,
+        "championsCall": null
       },
       "statueTitle": "Sentinel gods of the spire",
       "plinthInscription": "We lie dormant, guarding the Spire's peak",
@@ -932,8 +970,9 @@
         "pantheon1": null,
         "pantheon2": null,
         "pantheon3": null,
-        "pantheon4": null,
-        "pantheon5": null
+        "pantheon4": 3,
+        "pantheon5": 33,
+        "championsCall": null
       },
       "statueTitle": "Dreamborn god of fear and relief",
       "plinthInscription": "I lie dreaming in a silent sanctuary",
@@ -967,7 +1006,8 @@
         "pantheon2": 6,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 16,
+        "championsCall": null
       },
       "statueTitle": "Dreamborn god of gardens",
       "plinthInscription": "I lie dreaming patiently in a garden",
@@ -1002,7 +1042,8 @@
         "pantheon2": 1,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 11,
+        "championsCall": null
       },
       "statueTitle": "Dreamborn god of faith and betrayal",
       "plinthInscription": "I lie dreaming amongst peaceful graves",
@@ -1035,8 +1076,9 @@
         "pantheon1": null,
         "pantheon2": null,
         "pantheon3": null,
-        "pantheon4": null,
-        "pantheon5": null
+        "pantheon4": 7,
+        "pantheon5": 37,
+        "championsCall": null
       },
       "statueTitle": "Dreamborn god of meditation and isolation",
       "plinthInscription": "I lie dreaming at the edge of the world",
@@ -1071,7 +1113,8 @@
         "pantheon2": null,
         "pantheon3": 6,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 19,
+        "championsCall": null
       },
       "statueTitle": "Dreamborn god of heroic hearts",
       "plinthInscription": "I lie dreaming in darkness, surrounded by predators",
@@ -1107,7 +1150,8 @@
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 6,
+        "championsCall": null
       },
       "statueTitle": "Dreamborn god of the beyond",
       "plinthInscription": "I lie dreaming at a wind-blasted peak",
@@ -1141,7 +1185,8 @@
         "pantheon2": null,
         "pantheon3": 2,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 22,
+        "championsCall": null
       },
       "statueTitle": "Dreamborn god of travellers and sages",
       "plinthInscription": "I lie dreaming in the wastes",
@@ -1179,7 +1224,8 @@
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 10,
+        "championsCall": null
       },
       "statueTitle": "Loyal brother gods of the nail",
       "plinthInscription": "Together we stand at a Pantheon's peak",
@@ -1208,7 +1254,8 @@
         "pantheon2": 10,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 20,
+        "championsCall": null
       },
       "statueTitle": "Talented god of artists and creators",
       "plinthInscription": "I hone my craft at a Pantheon's peak",
@@ -1236,7 +1283,8 @@
         "pantheon2": null,
         "pantheon3": 10,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 29,
+        "championsCall": null
       },
       "statueTitle": "Cunning god of opportunity",
       "plinthInscription": "I await you at a Pantheon's peak",
@@ -1263,8 +1311,9 @@
         "pantheon1": null,
         "pantheon2": null,
         "pantheon3": null,
-        "pantheon4": null,
-        "pantheon5": null
+        "pantheon4": 10,
+        "pantheon5": 41,
+        "championsCall": null
       },
       "statueTitle": "Mighty god of nothingness",
       "plinthInscription": "This empty god stands at a Pantheon's peak",
@@ -1294,7 +1343,8 @@
         "pantheon2": null,
         "pantheon3": 5,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 25,
+        "championsCall": null
       },
       "statueTitle": "Travelling god of the troupe",
       "plinthInscription": "I await the lighting of the lantern",
@@ -1331,7 +1381,8 @@
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 40,
+        "championsCall": null
       },
       "statueTitle": "Travelling god of the troupe",
       "plinthInscription": "I await the lighting of the lantern",
@@ -1366,17 +1417,18 @@
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": 42,
+        "championsCall": null
       },
       "statueTitle": "Forgotten god of light",
-      "plinthInscription": "",
+      "plinthInscription": "I sleep amongst winding roads",
       "journalEncountered": "The light, forgotten.",
       "journalCompleted": "The plague, the infection, the madness that haunts the corpses of Hallownest... the light that screams out from the eyes of this dead Kingdom. What is the source? I suppose mere mortals like myself will never understand.",
       "images": {
-        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/1/1f/Npc_mapper.png",
-        "idle": "https://cdn.wikimg.net/en/hkwiki/images/1/1f/Npc_mapper.png",
-        "journal": "https://cdn.wikimg.net/en/hkwiki/images/1/1f/Npc_mapper.png",
-        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/1/1f/Npc_mapper.png"
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/0/06/Banner_Absolute_Radiance.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/0/06/Banner_Absolute_Radiance.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/0/06/Banner_Absolute_Radiance.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/0/06/Banner_Absolute_Radiance.png"
       },
       "dreamDialoguesEncountered": [
         "...ANCIENT ENEMY...",
@@ -1387,17 +1439,284 @@
         "...THE LIGHT CANNOT BE CONSUMED..."
       ],
       "floor": "extra",
+      "bonusGroup": "solo",
       "category": "dream_variant"
     },
     {
       "id": 45,
+      "name": "Mysterious Ze'mer",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null,
+        "championsCall": null
+      },
+      "statueTitle": "Grieving god of lands beyond",
+      "plinthInscription": "My blade rests amongst hidden graves and forgotten dreams",
+      "journalEncountered": "Champion from a brighter age. Served the kingdom at its height, but retreated to her mansion when it fell to ruin.",
+      "journalCompleted": "“Ze'mer… what a fascinating ally you were. Your stories that so enraptured us were incredible. Perhaps, you would take me to see your home one day? I would like that very much. To see the worlds beyond.” – Ogrim of the Five Knights",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/f/f7/Mod_Ze%27mer_Statue_Silver.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/3/3d/Grey_Mourner.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/5/56/Mod_Journal_Zemer.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/a/ad/Traitors_Child_bow.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Together forever, Meled'love...",
+        "Nemenoo... Nails and claws... Why must it be so?",
+        "Ulll.. A new enemy of Nou's love?"
+      ],
+      "dreamDialoguesCompleted": [
+        "Another unfamiliar land...",
+        "Perhaps Nou’ll sooner rest than later...",
+        "Meled’love... your stone so far..."
+      ],
+      "floor": "extra",
+      "bonusGroup": "pale",
+      "category": "pale",
+      "versionGroup": "alternate-10",
+      "versionOrder": 1
+    },
+    {
+      "id": 51,
+      "name": "Mystic Ze'mer",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null,
+        "championsCall": 5
+      },
+      "statueTitle": "Strange god of a sacred land",
+      "plinthInscription": "My blade rests amongst hidden graves and forgotten dreams",
+      "journalEncountered": "The cycle continues, confirming you worthy. Wai, che’ wishes it to be friendly spar and not urgent lecture.",
+      "journalCompleted": "But a perilous world expects us to fight for life. So long as che’ may use che’s skills to protect Meled’lover, combat will be part of che’s life still.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/6/69/Mod_Mystic_Ze%27mer_Statue.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/5/5b/Mod_Pale_Court_Zemer_card.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/5/56/Mod_Journal_Zemer.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/d/d7/Traitors_Child.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Another unfamiliar land...",
+        "Perhaps Nou’ll sooner rest than later...",
+        "Meled’love... your stone so far..."
+      ],
+      "dreamDialoguesCompleted": [
+        "Show che’ Le’mer can bear this burden!",
+        "Strength... in frailty...",
+        "Remain strong!"
+      ],
+      "floor": "extra",
+      "bonusGroup": "other",
+      "category": "standard_variant",
+      "versionGroup": "alternate-10",
+      "versionOrder": 2
+    },
+    {
+      "id": 46,
+      "name": "Fierce Dryya",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null,
+        "championsCall": 3
+      },
+      "statueTitle": "Protective god of Root and King",
+      "plinthInscription": "I defend true royalty from the claws of traitors",
+      "journalEncountered": "Champion from a brighter age. Protected the Queen in her gardens and fought vigilantly against the mantis traitors when the Infection spread.",
+      "journalCompleted": "“Dryya, your fierceness in combat was one of a kind! It was almost like watching an elegant dance when you confronted the kingdom's foes. While you put on a hard front, I'm thankful I was among the few you'd call friend.” – Ogrim of the Five Knights",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/d/de/Mod_Dryya_Statue_Silver.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/4/43/Mod_Pale_Court_Dryya_card.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/a/ad/Mod_Journal_Dryya.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/a/a7/White_Knight_Dead.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Protect...",
+        "An invader, unlike the others...",
+        "My Queen... I will protect you...",
+        "None may enter the glade!"
+      ],
+      "dreamDialoguesCompleted": [
+        "Straighten your back!",
+        "Watch your step!",
+        "More cunning!",
+        "Strike swiftly!"
+      ],
+      "floor": "extra",
+      "bonusGroup": "pale",
+      "category": "pale"
+    },
+    {
+      "id": 47,
+      "name": "Kindly Isma",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null,
+        "championsCall": null
+      },
+      "statueTitle": "Gentle god of moss and grove",
+      "plinthInscription": "I lie in a lush grove, defended by my beloved",
+      "journalEncountered": "Champion from a brighter age. Protected the King and watched over the grove where she would eventually rest.",
+      "journalCompleted": "“Ah, Isma... where do I begin? Your kindness had no bounds; even in battle I could sense your sorrow for our fallen foes. While my oath forbids it, I ought to pay you a visit... someday…” – Ogrim of the Five Knights",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/a/a2/Mod_Isma_Statue_Silver.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/1/11/Mod_Pale_Court_Isma_card.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/e/e8/Mod_Journal_isma.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/7/7d/Isma.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...Ogrim... there's no time...",
+        "Ogrim... If only we could spend a little while longer training here...",
+        "To enter my grove and withstand acid blight...",
+        "Ogrim... There's no time...",
+        "My blessing... to you..."
+      ],
+      "dreamDialoguesCompleted": [
+        "Let’s see how much you can endure!",
+        "A vine here, a vine there.",
+        "You’re a tough one, but my plants are tougher!"
+      ],
+      "floor": "extra",
+      "bonusGroup": "pale",
+      "category": "pale",
+      "versionGroup": "alternate-11",
+      "versionOrder": 1
+    },
+    {
+      "id": 52,
+      "name": "Loyal Ogrim & Kindly Isma",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null,
+        "championsCall": 2
+      },
+      "statueTitle": "Loyal defender gods of honour and care",
+      "plinthInscription": "We lie in a lush grove close to the pipeways of the kingdom",
+      "journalEncountered": "Seeing Ogrim duelling with you, I just had to jump in before my proper turn! Apologies if I caused a scare!",
+      "journalCompleted": " You seemed like a fun opponent to fight against! And we’d been itching to try out our special technique, anyway. Nothing quite like fighting with your... friend. – Kindly Isma",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/3/34/Mod_Statue_Loyal_Ogrim_and_Kindly_Isma_Silver.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/7/7d/Isma.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/e/e2/White_Defender_without_Essence.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/6/6d/Dung_Knight_Statue.png"
+      },
+      "dreamDialoguesEncountered": [
+        "My King... I believe in you. I believe in Hallownest!",
+        "My devotion will never falter!",
+        "Catch this one, Isma!",
+        "Isma, teach me your strength!",
+        "So strong..."
+      ],
+      "dreamDialoguesCompleted": [
+        "Let’s see how much you can endure!",
+        "A vine here, a vine there.",
+        "You’re a tough one, but my plants are tougher!",
+        "Ogrim! Toss that my way!",
+        "Ogrim, watch and learn!"
+      ],
+      "floor": "extra",
+      "bonusGroup": "duo",
+      "category": "duo",
+      "versionGroup": "alternate-11",
+      "versionOrder": 2
+    },
+    {
+      "id": 48,
+      "name": "Mighty Hegemol",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null,
+        "championsCall": 4
+      },
+      "statueTitle": "Immovable god of the kingdom's heart",
+      "plinthInscription": "I stand guard at the gates of the capital",
+      "journalEncountered": "Champion from a brighter age. Stood guard at the city until its fall. A statue now stands in his place",
+      "journalCompleted": "“I can still hear your jolly chortle, Hegemol. For such a towering bug, you were so quiet! But your humour was simply unrivalled. After all this time, I never got to see your face... What were you hiding behind that armour, old friend?” – Ogrim of the Five Knights",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/c/cb/Mod_Hegemol_Statue_Silver.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/0/0d/Mod_Pale_Court_Hegemol_card.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/c/c6/Mod_Journal_Hegemol.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/8/8d/False_Knight_Statue.png"
+      },
+      "dreamDialoguesEncountered": [
+        "I’ll fight to defend the City!",
+        "It bears the crest, but is it worthy?",
+        "How to protect against a plague of mind...?"
+      ],
+      "dreamDialoguesCompleted": [
+        "Show me what you're made of!",
+        "Keep fighting! A warrior never gives up!",
+        "Prove to me you're a champion!",
+        "Is that all you've got, little one?"
+      ],
+      "floor": "extra",
+      "bonusGroup": "pale",
+      "category": "pale"
+    },
+    {
+      "id": 49,
+      "name": "Tiso",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null,
+        "championsCall": null
+      },
+      "statueTitle": "Vain god of restless challenge",
+      "plinthInscription": "I await the Trial of Fools",
+      "journalEncountered": "A traveller seeking brutal combat, last fallen in the Colloseum. Fights with a unique shield. An arena of planned dangers and senseless spectacle... I don’t understand this Colloseum’s appeal. Do they not grasp the allure of true hunting? Is it the audience’s prescence that drives them so? Or is there a power beyond calling them to fruitless combat?",
+      "journalCompleted": "Though few could truly challenge me, I'm hoping this arena presents the sort of brutal challenge I'm after. – Tiso",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/e/e9/Mod_Tiso_Statue.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/b/b1/Tiso.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/8/83/Mod_Journal_Tiso.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/3/3c/Tiso_Corpse.png"
+      },
+      "dreamDialoguesEncountered": [
+        "This little squib clearly fears me. I'd kill it right here, but it'd be too pitiful an end.",
+        "Those old stags could've been ferocious fighters. If only they weren't so servile...",
+        "That place calls to me. Somewhere beyond this lake, perhaps?",
+        "...The perfect challenge. I can already taste my victory... ",
+        "...Why?... "
+      ],
+      "dreamDialoguesCompleted": [
+        "So vicious! So exciting!",
+        "So it really is up for the challenge...",
+        "Taste my darts!",
+        "The glory... all mine!"
+      ],
+      "floor": "extra",
+      "bonusGroup": "other",
+      "category": "standard"
+    },
+    {
+      "id": 50,
       "name": "Ancient Aspid",
       "pantheonOrder": {
         "pantheon1": null,
         "pantheon2": null,
         "pantheon3": null,
         "pantheon4": null,
-        "pantheon5": null
+        "pantheon5": null,
+        "championsCall": null
       },
       "statueTitle": "Ancient God of Forgotten Skies",
       "plinthInscription": "I lie dormant near the edge of Pale King's domain.",
@@ -1413,7 +1732,185 @@
         "fhiJ6Hmm7"
       ],
       "floor": "extra",
+      "bonusGroup": "other",
       "category": "dream_variant"
+    },
+    {
+      "id": 53,
+      "name": "Kindred Spirit",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null,
+        "championsCall": null
+      },
+      "statueTitle": "Restless god of those who band together",
+      "plinthInscription": "Together we hunt in paths overgrown with green",
+      "journalEncountered": "Family of creatures that have learnt to bulk up with moss and live as one.",
+      "journalCompleted": "There is strength in numbers, yes, but these creatures never had much strength to begin with. Cut through their trickery!",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/c/c1/Statue_Massive_Moss_Charger.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/6/63/B_Massive_Moss_Charger.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/5/56/B_Moss_Charger.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/e/ee/Moss_Charger_Mossless.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...Light...Danger...",
+        "...Safe...Dark...",
+        "...Hungry...Hungry...",
+        "...Scared...",
+        "...Eat...When...",
+        "...Kill...Hurt...",
+        "...Away. Away...",
+        "...Pain..."
+      ],
+      "floor": "extra",
+      "bonusGroup": "other",
+      "category": "dream_variant",
+      "versionGroup": "alternate-12",
+      "versionOrder": 2
+    },
+    {
+      "id": 54,
+      "name": "Tribe of Combat",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null,
+        "championsCall": null
+      },
+      "statueTitle": "Tribal gods of combat",
+      "plinthInscription": "We watch over a tribe of mantis",
+      "journalEncountered": "Leaders of the Mantis tribe branches and its finest warriors. They bear thin nail-lances or massive mace-lances and attack with blinding speed or force.",
+      "journalCompleted": "The Mantis tribe and the bugs of old Hallownest had no love for each other. The Mantises outlived their rivals though, and their civilisation still stands.",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/3/38/Banner_Sisters_of_Battle.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/e/e2/Boss_mantis_lords.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/1/1e/Traitor_Lord_Idle.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/e/e2/Mantis_Lord_Single.png"
+      },
+      "dreamDialoguesEncountered": [
+        "...Outcast...Survive...Kill...",
+        "...Intruder...Destroy...",
+        "Our lands now..."
+      ],
+      "floor": "extra",
+      "category": "duo",
+      "bonusGroup": "duo"
+    },
+    {
+      "id": 55,
+      "name": "Weaver Princess Hornet",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null,
+        "championsCall": null
+      },
+      "statueTitle": "God princess of a weaver land",
+      "plinthInscription": "I watch over the faded light at the teamwork's end",
+      "journalEncountered": "Skilled protector of Hallownest’s ruins. Wields a needle and thread.",
+      "journalCompleted": "I have seen this nimble little creature. I thought her prey and pounced at her, but with a flash she stabbed me with her flying stinger and darted away. Could she be... a Hunter?",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/e/ec/Statue_Hornet_Sentinel.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/d/da/Hornet_Beast%27s_Den.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/8/89/B_Hornet.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/3/37/Hornet_Stagger.png"
+      },
+      "dreamDialoguesEncountered": [
+        "So this is what you wanted to show me.",
+        "But who is th-",
+        "What was that?",
+        "It came from up there.",
+        "...",
+        "Light...",
+        "Faded light..."
+      ],
+      "floor": "extra",
+      "category": "fantom_variant",
+      "bonusGroup": "other",
+      "versionGroup": "alternate-02",
+      "versionOrder": 3
+    },
+    {
+      "id": 56,
+      "name": "Inferno King Grimm",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null,
+        "championsCall": null
+      },
+      "statueTitle": "Travelling god of the inferno",
+      "plinthInscription": "I await the lighting of the hellfire",
+      "journalEncountered": "Master of the Inferno Troupe.",
+      "journalCompleted": "\"Through dream I travel, at soul's call,\nTo consume the flames of a kingdom's fall.\"\n\n- Grimm",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/5/50/Statue_Grimm.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/9/95/Nightmare_King_without_Essence.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/c/c9/Grimm_Nightmare_King_Grimm_Legs.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/b/bc/Troupe_Master_Grimm_Stagger.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Heart of Flame...",
+        "In dreams... Born anew...",
+        "Power... Fear..."
+      ],
+      "dreamDialoguesCompleted": [
+        "Gods... bound by ritual...",
+        "Deepest power... the Heart...",
+        "Scattered lands... Nightmare binds all..."
+      ],
+      "floor": "extra",
+      "category": "fantom_variant",
+      "bonusGroup": "other",
+      "versionGroup": "alternate-09",
+      "versionOrder": 3
+    },
+    {
+      "id": 57,
+      "name": "Nightmare & Void",
+      "pantheonOrder": {
+        "pantheon1": null,
+        "pantheon2": null,
+        "pantheon3": null,
+        "pantheon4": null,
+        "pantheon5": null,
+        "championsCall": null
+      },
+      "statueTitle": "Twin gods of mayhem",
+      "plinthInscription": "We await the lighting of the empty lantern at a Pantheon's peak",
+      "journalEncountered": "Fully grown Vessel, carrying the plague's heart within its body.",
+      "journalCompleted": "\"Through dream I travel, at lantern's call,\nTo consume the flames of a kingdom's fall.\"\n\n- Grimm",
+      "images": {
+        "silhouette": "https://cdn.wikimg.net/en/hkwiki/images/5/50/Statue_Grimm.png",
+        "idle": "https://cdn.wikimg.net/en/hkwiki/images/b/bc/Troupe_Master_Grimm_Stagger.png",
+        "journal": "https://cdn.wikimg.net/en/hkwiki/images/9/95/Nightmare_King_without_Essence.png",
+        "staggered": "https://cdn.wikimg.net/en/hkwiki/images/e/e4/B_Pure_Vessel.png"
+      },
+      "dreamDialoguesEncountered": [
+        "Do not think...",
+        "Do not speak...",
+        "Do not hope...",
+        "Do not...",
+        "..."
+      ],
+      "dreamDialoguesCompleted": [
+        "Gods... bound by ritual...",
+        "Deepest power... the Heart...",
+        "Scattered lands... Nightmare binds all..."
+      ],
+      "floor": "extra",
+      "category": "duo",
+      "bonusGroup": "duo"
     }
   ],
   "textSchema": {
