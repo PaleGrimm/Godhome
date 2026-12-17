@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Godhome · King’s Challenge — v22</title>
+<title>Godhome · King’s Challenge — v1.23.4</title>
 <style>
 :root{--bg:#101c29;--panel:#1b2b37;--panel2:#203341;--text:#e4e7e8;--muted:#aebbc4;--gold:#d9b77a;--attuned:#c9a66e;--ascended:#dce2e7;--radiant:#eee6c9;--line:#80909b66;--line2:#80909b99;--serif:Georgia,'Times New Roman',serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}body{margin:0;padding:24px;background:#101c29;color:var(--text);font-family:var(--sans)}.page{max-width:1120px;margin:0 auto;padding:0 0 32px}
@@ -240,7 +240,7 @@ body{background:#142333}
 </div>
 <section aria-label="Challenge selection" class="challenge-selector">
 <div class="challenge-label" id="challengeLabel">Hall of gods</div>
-<div aria-label="Hall of gods and four Pantheons" class="diamond-slider" id="stageSlider">
+<div aria-label="Hall of gods, five Pantheons and Champions Call" class="diamond-slider" id="stageSlider">
 <div class="diamond-step-wrap"><button aria-label="Hall of gods" class="diamond-step active" data-level="0"></button></div>
 <span class="diamond-connector long"></span>
 <div class="diamond-step-wrap"><button aria-label="Pantheon I" class="diamond-step" data-level="1"></button></div>
@@ -249,7 +249,7 @@ body{background:#142333}
 <span class="diamond-connector"></span>
 <div class="diamond-step-wrap"><button aria-label="Pantheon III" class="diamond-step" data-level="3"></button></div>
 <span class="diamond-connector"></span>
-<div class="diamond-step-wrap"><button aria-label="Pantheon IV" class="diamond-step" data-level="4"></button></div>
+<div class="diamond-step-wrap"><button aria-label="Pantheon IV" class="diamond-step" data-level="4"></button></div> <span class="diamond-connector" hidden></span> <div class="diamond-step-wrap" hidden><button aria-label="Pantheon V" class="diamond-step" data-level="5"></button></div> <span class="diamond-connector long" hidden></span> <div class="diamond-step-wrap" hidden><button aria-label="Pantheon VI" class="diamond-step" data-level="6"></button></div>
 </div>
 </section>
 <div class="tools right">
@@ -267,51 +267,56 @@ body{background:#142333}
 <section class="floor court-floor" data-floor="higher"><h2 class="floor-heading"><span class="floor-name hog-label">II · Higher Floor</span><span class="floor-name pantheon-label">II · High Court</span><span class="floor-range">#25–#43</span><span class="court-bosses" id="highCourtBosses"></span></h2><div class="boss-list" id="higherBossList"></div></section>
 <div id="pantheonLockedScreen" aria-hidden="true"><img src="https://cdn.wikimg.net/en/hkwiki/images/1/1f/Npc_mapper.png" alt=""/></div>
 </div>
-<section aria-label="Extra" class="below-section extra-floor"><h2 class="floor-heading"><span class="floor-name">III · Extra</span><span class="floor-range">#44–#45</span></h2><div class="below-grid" id="extraBossList"></div></section>
+<section aria-label="Extra" class="below-section extra-floor"><h2 class="floor-heading"><span class="floor-name">III · Extra</span><span class="floor-range" id="extraRange">#44–#45</span></h2><div class="below-grid" id="extraBossList"></div></section>
 <section aria-label="Run Records" class="below-section run-records"><h2 class="floor-heading run-heading"><span class="floor-name">Run Records</span><span class="run-quote">“Run, knight, run.” — Sprintmaster</span></h2>
 <div class="records-grid"><article class="note-card binding-records"><span class="info-i" tabindex="0" data-tip="Notes for individual runs for this specific pantheon. Note exact date or any time note you wish.">i</span><h3 class="note-heading"><span>Binding Records</span></h3><div class="binding-entries" id="bindingEntries"></div><button aria-label="Add another Binding of Bindings note" class="add-binding" id="addBinding" type="button">+</button><p class="binding-types binding-types-footer">Nail <i>·</i> Shell <i>·</i> Charm <i>·</i> Soul</p></article>
 <article class="note-card binding-rules"><span class="info-i" tabindex="0" data-tip="General cross-pantheon notes for binding combinations.">i</span><h3 class="note-heading"><span>Binding Rules</span></h3><div class="binding-entries" id="bindingRulesEntries"></div><button aria-label="Add another Binding Rule" class="add-binding" id="addRuleBinding" type="button">+</button><p class="binding-quote"><i>“Never bind anyone, unless they want it.”</i> — Godseeker</p></article></div></section>
 </main><script>
 let cards=[...document.querySelectorAll('.boss-card')];
-function setCardOpen(card,open){if(open&&coveredBosses.has(String(card.dataset.bossId)))open=false;const frame=card.querySelector('.boss-card-frame');card.dataset.open=String(open);if(frame){frame.contentWindow?.postMessage({type:'godhome-card-collapse',collapsed:!open},'*')}else{const body=card.querySelector('.boss-body');if(body)body.classList.toggle('hidden',!open)}}
+let syncingOpen=false;
+function setCardOpen(card,open){
+ if(open&&coveredBosses.has(String(card.dataset.bossId)))open=false;
+ const frame=card.querySelector('.boss-card-frame');card.dataset.open=String(open);
+ if(frame){frame.contentWindow?.postMessage({type:'godhome-card-collapse',collapsed:!open},'*')}else{const body=card.querySelector('.boss-body');if(body)body.classList.toggle('hidden',!open)}
+ if(syncingOpen||!unifyMode||activeView!=='hall')return;
+ const id=Number(card.dataset.bossId),pair=pairForBoss.get(id);if(!pair)return;
+ syncingOpen=true;
+ try{pair.ids.forEach(pid=>{if(pid===id)return;const partner=bossCardById.get(pid);if(!partner||coveredBosses.has(String(pid)))return;setCardOpen(partner,card.dataset.open==='true')})}finally{syncingOpen=false}
+}
 cards.forEach(card=>{card.dataset.open='false'});
 let allExpanded=false;document.getElementById('toggleAll').onclick=()=>{allExpanded=!allExpanded;cards.forEach(c=>setCardOpen(c,allExpanded));document.getElementById('toggleAll').textContent=allExpanded?'Collapse all':'Expand all'};
 const checks=[...document.querySelectorAll('.check')];
 const integratedState=new Map();
 let allBossCards=[];
 function update(){
- const gradeKeys=['attuned','ascended','radiant'];
- const gradeCounts={attuned:{base:0,extra:0},ascended:{base:0,extra:0},radiant:{base:0,extra:0}};
- let basePoints=0,extraPoints=0,baseNoteDone=0,extraNoteDone=0;
- let baseBosses=0,extraBosses=0;
- const progressCards=allBossCards.length?allBossCards:cards;
- progressCards.forEach(card=>{
-  const isExtra=card.dataset.floor==='extra';
-  if(isExtra)extraBosses++;else baseBosses++;
+ syncPantheonFive();
+ const keys=['attuned','ascended','radiant'];
+ const mk=()=>({n:0,points:0,notes:0,g:{attuned:0,ascended:0,radiant:0}});
+ const base=mk(),groups={};
+ (allBossCards.length?allBossCards:cards).forEach(card=>{
+  const name=card.dataset.bonusGroup||'other';
+  const bucket=card.dataset.floor==='extra'?(groups[name]||(groups[name]=mk())):base;
+  bucket.n++;
   const frame=card.querySelector('.boss-card-frame');
   const state=(frame&&integratedState.get(frame))||window.__GODHOME_CACHED_BOSSES?.[card.dataset.bossId]||{};
   const statuses=Array.isArray(state.statuses)?state.statuses:[];
-  statuses.forEach((checked,i)=>{const key=gradeKeys[i];if(checked&&key)gradeCounts[key][isExtra?'extra':'base']++});
-  const points=statuses.reduce((sum,checked,i)=>sum+(checked?(i+1):0),0);
-  if(isExtra)extraPoints+=points;else basePoints+=points;
+  statuses.forEach((checked,i)=>{if(checked&&keys[i])bucket.g[keys[i]]++});
+  bucket.points+=statuses.reduce((sum,checked,i)=>sum+(checked?(i+1):0),0);
   const notes=Array.isArray(state.notes)?state.notes:[];
-  for(let i=0;i<3;i++)if(String(notes[i]||'').trim()){if(isExtra)extraNoteDone++;else baseNoteDone++;}
+  for(let i=0;i<3;i++)if(String(notes[i]||'').trim())bucket.notes++;
  });
- const weighted=(baseDone,baseMax,extraDone,extraMax)=>Math.round((baseMax?baseDone/baseMax*100:0)+(extraMax?extraDone/extraMax*14:0));
- const baseCompletion=baseBosses?basePoints/(baseBosses*6)*100:0;
- const overall=weighted(basePoints,baseBosses*6,extraPoints,extraBosses*6);
- document.getElementById('overallPct').textContent=overall+'%';
+ const weight=name=>Number(bonusGroups[name])||0;
+ const calc=(pick,perBoss)=>{const bm=base.n*perBoss;let v=bm?pick(base)/bm*100:0;Object.keys(groups).forEach(name=>{const b=groups[name],m=b.n*perBoss;if(m)v+=pick(b)/m*weight(name)});return v};
+ const baseCompletion=base.n?base.points/(base.n*6)*100:0;
+ document.getElementById('overallPct').textContent=Math.round(calc(b=>b.points,6))+'%';
  document.getElementById('overallFill').style.width=Math.min(100,baseCompletion)+'%';
- gradeKeys.forEach(key=>{
-  const value=weighted(gradeCounts[key].base,baseBosses,gradeCounts[key].extra,extraBosses);
+ keys.forEach(key=>{
+  const value=Math.round(calc(b=>b.g[key],1));
   document.getElementById(key+'Pct').textContent=value+'%';
   document.getElementById(key+'Ring').style.setProperty('--value',Math.min(100,value)+'%');
  });
- const baseNoteMax=baseBosses*3,extraNoteMax=extraBosses*3;
- const annotation=weighted(baseNoteDone,baseNoteMax,extraNoteDone,extraNoteMax);
- const annotationBase=baseNoteMax?baseNoteDone/baseNoteMax*100:0;
- document.getElementById('annotationPct').textContent=annotation+'%';
- document.getElementById('annotationFill').style.width=Math.min(100,annotationBase)+'%';
+ document.getElementById('annotationPct').textContent=Math.round(calc(b=>b.notes,3))+'%';
+ document.getElementById('annotationFill').style.width=Math.min(100,base.n?base.notes/(base.n*3)*100:0)+'%';
 }
 checks.forEach(c=>c.addEventListener('change',()=>{update();writeCache()}));update();
 let unannotatedOnly=false;document.getElementById('unannotated').onclick=()=>{unannotatedOnly=!unannotatedOnly;document.getElementById('unannotated').classList.toggle('active',unannotatedOnly);document.getElementById('unannotated').setAttribute('aria-pressed',String(unannotatedOnly));applyFilters()};
@@ -337,50 +342,75 @@ document.getElementById('realityCheck').onclick=()=>{
 };
 
 let bossData=[];let bossCardById=new Map();
-const slider=[...document.querySelectorAll('.diamond-step')],connectors=[...document.querySelectorAll('.diamond-connector')],challengeNames=['Hall of gods','Pantheon I','Pantheon II','Pantheon III','Pantheon IV'],unlockedChallengeNames=['Hall of gods','P I · Master','P II · Artist','P III · Sage','P IV · Knight'];
+const slider=[...document.querySelectorAll('.diamond-step')],connectors=[...document.querySelectorAll('.diamond-connector')],challengeNames=['Hall of gods','Pantheon I','Pantheon II','Pantheon III','Pantheon IV','Pantheon V','Pantheon VI'],unlockedChallengeNames=['Hall of gods','P I · Master','P II · Artist','P III · Sage','P IV · Knight','P V · Hallownest',"Champion's Call"];
+function pantheonKey(level){return level===6?'championsCall':'pantheon'+level}
+function viewLevel(){return activeView==='hall'?0:(activeView==='championsCall'?6:Number(activeView.replace('pantheon','')))}
+function pantheonFinal(level){
+  const key=pantheonKey(level);let best=null;
+  bossData.forEach(b=>{const n=b.pantheonOrder?.[key];if(n!==null&&n!==undefined&&Number.isFinite(Number(n))&&(!best||Number(n)>Number(best.pantheonOrder[key])))best=b});
+  return best;
+}
 function pantheonMembers(level){
- const key='pantheon'+level;
- return bossData.filter(b=>{const n=b.pantheonOrder?.[key];return n!==null&&n!==undefined&&Number.isFinite(Number(n))&&b.category!=='pantheonist'});
+  const key=pantheonKey(level),final=pantheonFinal(level);
+  const finals=new Set([1,2,3,4].map(pantheonFinal).filter(Boolean).map(b=>b.id));
+  return bossData.filter(b=>{const n=b.pantheonOrder?.[key];return n!==null&&n!==undefined&&Number.isFinite(Number(n))&&b!==final&&!(b.category==='pantheonist'&&!finals.has(b.id))});
+}
+function pantheonRevealed(level){
+  if(level<5)return true;
+  const final=pantheonFinal(4);
+  return !!final&&!coveredBosses.has(String(final.id))&&pantheonMembers(5).length>0;
+}
+function ccRevealed(){const first=bossData.find(b=>Number(b.pantheonOrder?.championsCall)===1);return !!first&&!coveredBosses.has(String(first.id))}
+function ccUnlocked(){return ccRevealed()&&bossData.some(b=>{const n=b.pantheonOrder?.championsCall;return n!=null&&Number(n)>1&&!coveredBosses.has(String(b.id))})}
+function syncPantheonFive(){
+  try{
+  const showWrap=(level,show)=>{const step=document.querySelector('.diamond-step[data-level="'+level+'"]');if(!step)return;const wrap=step.closest('.diamond-step-wrap'),link=wrap.previousElementSibling;wrap.hidden=!show;if(link&&link.classList.contains('diamond-connector'))link.hidden=!show};
+  const p5=pantheonRevealed(5),cc=ccRevealed();
+  showWrap(5,p5);showWrap(6,cc);
+  if(activeView==='championsCall'&&!cc)setChallenge(p5?5:4);else if(activeView==='pantheon5'&&!p5)setChallenge(4);
+  }catch(e){/* data not loaded yet */}
 }
 function isPantheonUnlocked(level){
+ if(level===6)return ccUnlocked();
  const members=pantheonMembers(level);
- return members.length>0&&members.every(b=>!coveredBosses.has(String(b.id)));
+ if(!(members.length>0&&members.every(b=>!coveredBosses.has(String(b.id)))))return false;
+ if(level>=4){
+  for(let n=1;n<level;n++){const final=pantheonFinal(n);if(!final||coveredBosses.has(String(final.id)))return false}
+ }
+ return true;
 }
 const pantheonPlaceholderImages={
  1:'https://cdn.wikimg.net/en/hkwiki/images/a/af/Screenshot_HK_Pantheon_of_the_Master_02.png',
  2:'https://cdn.wikimg.net/en/hkwiki/images/0/0f/Screenshot_HK_Pantheon_of_the_Artist_02.png',
  3:'https://cdn.wikimg.net/en/hkwiki/images/1/14/Screenshot_HK_Pantheon_of_the_Sage_02.png',
- 4:'https://cdn.wikimg.net/en/hkwiki/images/5/5e/Screenshot_HK_Pantheon_of_the_Knight_03.png'
+ 4:'https://cdn.wikimg.net/en/hkwiki/images/5/5e/Screenshot_HK_Pantheon_of_the_Knight_03.png',
+  5:'https://cdn.wikimg.net/en/hkwiki/images/e/ec/Kickstarter_voice.png'
 };
 const ATTUNED_FILTER='grayscale(0.78) sepia(0.67) saturate(2.80) hue-rotate(0deg) brightness(1.51) contrast(1.28) drop-shadow(0 0 17px rgba(201,166,110,1.00))';
 function tintLockedArtwork(){const image=document.querySelector('#pantheonLockedScreen img');if(image)image.style.filter=(themeEnabled&&/Npc_mapper/.test(image.getAttribute('src')||''))?ATTUNED_FILTER:''}
 function updatePantheonLockedArtwork(level){updatePantheonLockedArtworkBase(level);tintLockedArtwork()}
+const CC_IMAGES=['https://cdn.wikimg.net/en/hkwiki/images/c/c8/Mod_Pale_Court_Title.png','https://cdn.wikimg.net/en/hkwiki/images/5/5a/Mod_Pale_Court_Promo1.png','https://cdn.wikimg.net/en/hkwiki/images/1/13/Mod_Pale_Court_Dryya_poster.png','https://cdn.wikimg.net/en/hkwiki/images/f/f4/Mod_Pale_Court_Isma_promo.png','https://cdn.wikimg.net/en/hkwiki/images/9/95/Mod_Pale_Court_Hegemol_promo.png','https://cdn.wikimg.net/en/hkwiki/images/1/10/Mod_Pale_Court_Promotional_Art.jpg'];
+let ccImageIndex=0;
 function updatePantheonLockedArtworkBase(level){
  const image=document.querySelector('#pantheonLockedScreen img');if(!image)return;
  const mapper='https://cdn.wikimg.net/en/hkwiki/images/1/1f/Npc_mapper.png';
- if(level>=1&&level<=3){
-  image.src=pantheonPlaceholderImages[level]||mapper;
-  return;
- }
+ image.style.cursor=level===6?'pointer':'';
+ if(level>=1&&level<=3){image.src=pantheonPlaceholderImages[level]||mapper;return}
  if(level===4){
-  // Pantheon IV artwork is gated first by the three Pantheonists of Pantheons I–III.
-  const pantheonists=[38,39,40];
-  const allPantheonistsUncovered=pantheonists.every(id=>!coveredBosses.has(String(id)));
-  if(!allPantheonistsUncovered){image.src=mapper;return;}
-  // Once all three are uncovered, show the Pantheon IV image until every regular
-  // Pantheon IV boss (excluding Pantheonists) has also been uncovered.
-  const members=pantheonMembers(4);
-  const allRegularBossesUncovered=members.length>0&&members.every(b=>!coveredBosses.has(String(b.id)));
-  image.src=allRegularBossesUncovered?mapper:(pantheonPlaceholderImages[4]||mapper);
-  return;
+  const finals=[1,2,3].map(pantheonFinal).filter(Boolean);
+  const ready=finals.length===3&&finals.every(b=>!coveredBosses.has(String(b.id)));
+  image.src=ready?(pantheonPlaceholderImages[4]||mapper):mapper;return;
  }
+ if(level===5){image.src=pantheonPlaceholderImages[5]||mapper;return}
+ if(level===6){image.src=CC_IMAGES[ccImageIndex%CC_IMAGES.length];return}
  image.src=mapper;
 }
+document.querySelector('#pantheonLockedScreen img')?.addEventListener('click',()=>{if(viewLevel()!==6)return;ccImageIndex=(ccImageIndex+1)%CC_IMAGES.length;updatePantheonLockedArtwork(6)});
 function setChallenge(level){
- level=Math.max(0,Math.min(4,Number(level)||0));
+ level=Math.max(0,Math.min(6,Number(level)||0));if(level===6&&!ccRevealed())level=pantheonRevealed(5)?5:4;if(level===5&&!pantheonRevealed(5))level=4;
  slider.forEach((x,i)=>x.classList.toggle('active',i===level));
  connectors.forEach((c,i)=>{const a=Math.max(.10,.72-Math.abs(i-level)*.30),b=Math.max(.10,.72-Math.abs((i+1)-level)*.30);const grey=x=>`rgba(139,153,164,${x.toFixed(3)})`;c.style.background=`linear-gradient(90deg,${grey(a)} 0%,${grey(b)} 100%)`;c.style.opacity='.9';c.classList.toggle('active-link',a>.15||b>.15)});
- activeView=level===0?'hall':'pantheon'+level;
+ activeView=level===0?'hall':pantheonKey(level);
  const unlocked=level!==0&&isPantheonUnlocked(level);
  document.getElementById('challengeLabel').textContent=level===0?challengeNames[0]:(unlocked?unlockedChallengeNames[level]:challengeNames[level]);
  document.body.classList.toggle('pantheon-mode',level!==0);document.body.classList.toggle('pantheon-locked',level!==0&&!unlocked);renderBossesForView();
@@ -391,12 +421,19 @@ let activePantheon=0;
 let activeView='hall';
 let bossFrames=[];
 // The nine intentional boss-version pairs. The first ID is always the base version.
-let bossVersionPairs=[];
+let bossVersionPairs=[];let bonusGroups={};
 let unifyMode=true;
 const activePairVersion=new Map();
 const pairForBoss=new Map();
 let coveredBosses=new Set();
-function rebuildPairs(){bossVersionPairs=[];pairForBoss.clear();activePairVersion.clear();const g=new Map();bossData.forEach(b=>{if(b.versionGroup){if(!g.has(b.versionGroup))g.set(b.versionGroup,[]);g.get(b.versionGroup).push(b)}});g.forEach(m=>{m.sort((a,b)=>a.versionOrder-b.versionOrder);const first=Number(m[0].id),second=Number(m[1].id),index=bossVersionPairs.length;bossVersionPairs.push([first,second]);pairForBoss.set(first,{first,second,index});pairForBoss.set(second,{first,second,index})})}
+function rebuildPairs(){bossVersionPairs=[];pairForBoss.clear();activePairVersion.clear();const g=new Map();bossData.forEach(b=>{if(b.versionGroup){if(!g.has(b.versionGroup))g.set(b.versionGroup,[]);g.get(b.versionGroup).push(b)}});g.forEach(m=>{m.sort((a,b)=>a.versionOrder-b.versionOrder);const ids=m.map(x=>Number(x.id)),index=bossVersionPairs.length;bossVersionPairs.push(ids);const info={first:ids[0],second:ids[1],ids,index};ids.forEach(id=>pairForBoss.set(id,info))})}
+function currentVersionOf(index){const ids=bossVersionPairs[index],v=activePairVersion.get(index);return ids.includes(v)?v:ids[0]}
+function cycleVersions(pair){return pair.ids.filter((id,i)=>i<2||!coveredBosses.has(String(id)))}
+function syncParkedWidths(){
+ if(!(unifyMode&&activeView==='hall'))return;
+ bossVersionPairs.forEach((ids,index)=>{const current=currentVersionOf(index),shown=bossCardById.get(current);if(!shown||!shown.offsetWidth)return;ids.forEach(id=>{if(id===current)return;const parked=bossCardById.get(id);if(parked)parked.style.width=shown.offsetWidth+'px'})});
+}
+window.addEventListener('resize',syncParkedWidths);
 function applyVersionLayout(){
  const effective=unifyMode&&activeView==='hall';
  const button=document.getElementById('unifyToggle');
@@ -407,30 +444,31 @@ function applyVersionLayout(){
  button.title=activeView==='hall'?'Switch between unified and isolated boss versions':'Version switching is not used in Pantheons';
  cards.forEach(card=>{
   const id=Number(card.dataset.bossId),pair=pairForBoss.get(id),frame=card.querySelector('.boss-card-frame');
-  card.style.display='';
+  card.style.display='';card.style.width='';card.classList.remove('alt-parked');
   if(frame)frame.contentWindow?.postMessage({type:'godhome-version-switch-visible',visible:!!(effective&&pair)},'*');
  });
  if(effective){
-  bossVersionPairs.forEach(([first,second],index)=>{
-   const current=activePairVersion.get(index)||first;
-   const firstCard=bossCardById.get(first),secondCard=bossCardById.get(second);
-   if(firstCard)firstCard.style.display=current===first?'':'none';
-   if(secondCard)secondCard.style.display=current===second?'':'none';
+  bossVersionPairs.forEach((ids,index)=>{
+   const current=currentVersionOf(index);
+   ids.forEach(id=>{if(id!==current)bossCardById.get(id)?.classList.add('alt-parked')});
   });
+  syncParkedWidths();requestAnimationFrame(syncParkedWidths);
  }
 }
 function switchPairVersion(id){
  if(!unifyMode||activeView!=='hall')return;
  const pair=pairForBoss.get(Number(id));if(!pair)return;
- const current=activePairVersion.get(pair.index)||pair.first;
- activePairVersion.set(pair.index,current===pair.first?pair.second:pair.first);
+ const list=cycleVersions(pair),current=currentVersionOf(pair.index),next=list[(list.indexOf(current)+1)%list.length];
+ const oldCard=bossCardById.get(current),newCard=bossCardById.get(next);
+ activePairVersion.set(pair.index,next);
+ if(oldCard&&newCard&&!coveredBosses.has(String(next)))setCardOpen(newCard,oldCard.dataset.open==='true');
  applyVersionLayout();writeCache();
 }
 document.getElementById('unifyToggle').addEventListener('click',()=>{
  if(activeView!=='hall')return;
  unifyMode=!unifyMode;
  if(unifyMode){activePairVersion.clear();bossVersionPairs.forEach(([first],index)=>activePairVersion.set(index,first));}
- applyVersionLayout();writeCache();
+ renderBossesForView();writeCache();
 });
 const pantheonBindingRecords={};
 let sharedBindingRules=[];
@@ -492,15 +530,22 @@ function renderBossesForView(){
  const lowIds=document.getElementById('lowCourtBosses'),highIds=document.getElementById('highCourtBosses');
  if(activeView==='hall'){
   if(lowIds)lowIds.textContent='';if(highIds)highIds.textContent='';
-  bossData.forEach(boss=>{const card=byId.get(Number(boss.id));if(!card)return;(boss.floor==='extra'?extra:boss.floor==='higher'?higher:lower).appendChild(card)});
+  document.body.classList.remove('pantheon-single');
+  const effective=unifyMode,listFor=boss=>boss.floor==='extra'?extra:boss.floor==='higher'?higher:lower;
+  bossData.forEach(boss=>{const id=Number(boss.id),pair=pairForBoss.get(id);if(effective&&pair&&pair.first!==id)return;const card=byId.get(id);if(!card)return;listFor(boss).appendChild(card);if(effective&&pair&&pair.first===id){pair.ids.slice(1).forEach(sid=>{const sibling=byId.get(sid);if(sibling)listFor(boss).appendChild(sibling)})}});
+  const extraRange=document.getElementById('extraRange');if(extraRange){const ids=bossData.filter(b=>b.floor==='extra').map(b=>Number(b.id));extraRange.textContent=ids.length?'#'+Math.min(...ids)+'–#'+Math.max(...ids):''}
  }else{
   const ordered=bossData.filter(b=>{const n=(b.pantheonOrder||{})[activeView];return n!==null&&n!==undefined&&Number.isFinite(Number(n))}).sort((a,b)=>Number(a.pantheonOrder[activeView])-Number(b.pantheonOrder[activeView]));
-  const level=Number(activeView.replace('pantheon',''));const unlocked=isPantheonUnlocked(level);
+  const level=viewLevel();const unlocked=isPantheonUnlocked(level);
   document.getElementById('challengeLabel').textContent=unlocked?unlockedChallengeNames[level]:challengeNames[level];
   updatePantheonLockedArtwork(level);
-  if(lowIds)lowIds.textContent=ordered.slice(0,5).map(b=>'#'+String(b.id).padStart(2,'0')).join(' · ');
-  if(highIds)highIds.textContent=ordered.slice(5,10).map(b=>'#'+String(b.id).padStart(2,'0')).join(' · ');
-  if(unlocked)ordered.forEach((boss,i)=>{const card=byId.get(Number(boss.id));if(card)(i<5?lower:higher).appendChild(card)});
+  const single=level>=5,headings={5:'Bourne of Fire and Ice',6:'Pale Court'},idText=list=>list.map(b=>'#'+String(b.id).padStart(2,'0')).join(' · ');
+  document.body.classList.toggle('pantheon-single',single);
+  const lowName=lower.closest('section')?.querySelector('.floor-name.pantheon-label');
+  if(lowName){if(!lowName.dataset.original)lowName.dataset.original=lowName.textContent;lowName.textContent=single?(headings[level]||lowName.dataset.original):lowName.dataset.original}
+  if(lowIds)lowIds.textContent=idText(single?ordered:ordered.slice(0,5));
+  if(highIds)highIds.textContent=single?'':idText(ordered.slice(5,10));
+  if(unlocked)ordered.forEach((boss,i)=>{const card=byId.get(Number(boss.id));if(card)(single||i<5?lower:higher).appendChild(card)});
  }
  cards=[...document.querySelectorAll('.boss-card')];bossFrames=[...document.querySelectorAll('.boss-card-frame')];
  applyFilters();update();applyVersionLayout();
@@ -517,7 +562,7 @@ const cardEnhancementScript = `
  if(nameEl){const row=document.createElement('div');row.className='boss-title-row';nameEl.parentNode.insertBefore(row,nameEl);row.appendChild(nameEl);uncoverButton=document.createElement('button');uncoverButton.type='button';uncoverButton.className='version-switch uncover-button';uncoverButton.textContent='Uncover';uncoverButton.style.display='inline-flex';uncoverButton.addEventListener('click',()=>{uncoverButton.disabled=true;parent.postMessage({type:'godhome-uncover-boss',bossId:Number(boss.id)},'*')});row.appendChild(uncoverButton);switchButton=document.createElement('button');switchButton.type='button';switchButton.className='version-switch';switchButton.textContent='Alternate';switchButton.addEventListener('click',()=>parent.postMessage({type:'godhome-switch-version',bossId:Number(boss.id)},'*'));row.appendChild(switchButton);}
  function clearMotifs(){portrait.classList.remove(...motifClasses);const oldSvg=portrait.querySelector('.category-motif-svg');if(oldSvg)oldSvg.remove();}
  function show(src,cls,label,gradeArtwork=false){if(!src)return false;clearMotifs();portrait.classList.add(cls);portraitArt.src=src;portraitArt.alt=(boss.name||'Boss')+' — '+label;portraitArt.style.filter=gradeArtwork?(theme?gradeFilter():'none'):'';return true;}
- const categoryMotifs={dream_variant:"<svg viewBox=\\"0 0 200 200\\" role=\\"img\\" aria-label=\\"Motif\\" xmlns=\\"http://www.w3.org/2000/svg\\"><polygon points=\\"100,12 188,100 100,188 12,100\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2.2\\" opacity=\\".95\\"/><circle cx=\\"100\\" cy=\\"100\\" r=\\"43\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"1.5\\" stroke-dasharray=\\"3 5\\"/><path d=\\"M100 48V72 M100 128V152 M48 100H72 M128 100H152\\" stroke=\\"currentColor\\" stroke-width=\\"1.7\\"/><circle cx=\\"100\\" cy=\\"57\\" r=\\"5\\" fill=\\"currentColor\\"/><circle cx=\\"143\\" cy=\\"100\\" r=\\"5\\" fill=\\"currentColor\\"/><circle cx=\\"100\\" cy=\\"143\\" r=\\"5\\" fill=\\"currentColor\\"/><circle cx=\\"57\\" cy=\\"100\\" r=\\"5\\" fill=\\"currentColor\\"/></svg>",dream_warrior:"<svg viewBox=\\"0 0 200 200\\" role=\\"img\\" aria-label=\\"Motif\\" xmlns=\\"http://www.w3.org/2000/svg\\"><polygon points=\\"100,12 188,100 100,188 12,100\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2.2\\" opacity=\\".95\\"/><g fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"1.6\\"><ellipse cx=\\"100\\" cy=\\"76\\" rx=\\"9\\" ry=\\"24\\"/><ellipse cx=\\"100\\" cy=\\"124\\" rx=\\"9\\" ry=\\"24\\"/><ellipse cx=\\"76\\" cy=\\"100\\" rx=\\"24\\" ry=\\"9\\"/><ellipse cx=\\"124\\" cy=\\"100\\" rx=\\"24\\" ry=\\"9\\"/><ellipse cx=\\"83\\" cy=\\"83\\" rx=\\"8\\" ry=\\"20\\" transform=\\"rotate(-45 83 83)\\"/><ellipse cx=\\"117\\" cy=\\"83\\" rx=\\"8\\" ry=\\"20\\" transform=\\"rotate(45 117 83)\\"/><ellipse cx=\\"83\\" cy=\\"117\\" rx=\\"8\\" ry=\\"20\\" transform=\\"rotate(45 83 117)\\"/><ellipse cx=\\"117\\" cy=\\"117\\" rx=\\"8\\" ry=\\"20\\" transform=\\"rotate(-45 117 117)\\"/></g><circle cx=\\"100\\" cy=\\"100\\" r=\\"5\\" fill=\\"currentColor\\"/></svg>"};\n function category(){clearMotifs();const map={standard:'motif-standard',standard_variant:'motif-standard-variant',dream_variant:'motif-category-svg',dream_warrior:'motif-category-svg',pantheonist:'motif-dream-warrior'};const categoryName=boss.category||'standard';portrait.classList.add(map[categoryName]||'motif-standard');portraitArt.removeAttribute('src');portraitArt.style.filter='';portraitArt.alt='';if(categoryMotifs[categoryName]){const holder=document.createElement('div');holder.className='category-motif-svg';holder.innerHTML=categoryMotifs[categoryName];const svg=holder.firstElementChild;if(svg){svg.removeAttribute('role');svg.removeAttribute('aria-label');}portrait.appendChild(holder);}}
+ const categoryMotifs={dream_variant:"<svg viewBox=\\"0 0 200 200\\" role=\\"img\\" aria-label=\\"Motif\\" xmlns=\\"http://www.w3.org/2000/svg\\"><polygon points=\\"100,12 188,100 100,188 12,100\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2.2\\" opacity=\\".95\\"/><circle cx=\\"100\\" cy=\\"100\\" r=\\"43\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"1.5\\" stroke-dasharray=\\"3 5\\"/><path d=\\"M100 48V72 M100 128V152 M48 100H72 M128 100H152\\" stroke=\\"currentColor\\" stroke-width=\\"1.7\\"/><circle cx=\\"100\\" cy=\\"57\\" r=\\"5\\" fill=\\"currentColor\\"/><circle cx=\\"143\\" cy=\\"100\\" r=\\"5\\" fill=\\"currentColor\\"/><circle cx=\\"100\\" cy=\\"143\\" r=\\"5\\" fill=\\"currentColor\\"/><circle cx=\\"57\\" cy=\\"100\\" r=\\"5\\" fill=\\"currentColor\\"/></svg>",dream_warrior:"<svg viewBox=\\"0 0 200 200\\" role=\\"img\\" aria-label=\\"Motif\\" xmlns=\\"http://www.w3.org/2000/svg\\"><polygon points=\\"100,12 188,100 100,188 12,100\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2.2\\" opacity=\\".95\\"/><g fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"1.6\\"><ellipse cx=\\"100\\" cy=\\"76\\" rx=\\"9\\" ry=\\"24\\"/><ellipse cx=\\"100\\" cy=\\"124\\" rx=\\"9\\" ry=\\"24\\"/><ellipse cx=\\"76\\" cy=\\"100\\" rx=\\"24\\" ry=\\"9\\"/><ellipse cx=\\"124\\" cy=\\"100\\" rx=\\"24\\" ry=\\"9\\"/><ellipse cx=\\"83\\" cy=\\"83\\" rx=\\"8\\" ry=\\"20\\" transform=\\"rotate(-45 83 83)\\"/><ellipse cx=\\"117\\" cy=\\"83\\" rx=\\"8\\" ry=\\"20\\" transform=\\"rotate(45 117 83)\\"/><ellipse cx=\\"83\\" cy=\\"117\\" rx=\\"8\\" ry=\\"20\\" transform=\\"rotate(45 83 117)\\"/><ellipse cx=\\"117\\" cy=\\"117\\" rx=\\"8\\" ry=\\"20\\" transform=\\"rotate(-45 117 117)\\"/></g><circle cx=\\"100\\" cy=\\"100\\" r=\\"5\\" fill=\\"currentColor\\"/></svg>",pale:"<svg viewBox=\\"0 0 200 200\\" role=\\"img\\" aria-label=\\"Motif\\" xmlns=\\"http://www.w3.org/2000/svg\\"><polygon points=\\"100,12 188,100 100,188 12,100\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2.2\\" opacity=\\".95\\"/><g transform=\\"rotate(0.0 100 100)\\"><path d=\\"M100 85.0C88.0 73.9 88.0 56.1 100 48.0C112.0 56.1 112.0 73.9 100 85.0Z\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"1.8\\" stroke-linejoin=\\"round\\" stroke-linecap=\\"round\\"/></g><g transform=\\"rotate(72.0 100 100)\\"><path d=\\"M100 85.0C88.0 73.9 88.0 56.1 100 48.0C112.0 56.1 112.0 73.9 100 85.0Z\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"1.8\\" stroke-linejoin=\\"round\\" stroke-linecap=\\"round\\"/></g><g transform=\\"rotate(144.0 100 100)\\"><path d=\\"M100 85.0C88.0 73.9 88.0 56.1 100 48.0C112.0 56.1 112.0 73.9 100 85.0Z\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"1.8\\" stroke-linejoin=\\"round\\" stroke-linecap=\\"round\\"/></g><g transform=\\"rotate(216.0 100 100)\\"><path d=\\"M100 85.0C88.0 73.9 88.0 56.1 100 48.0C112.0 56.1 112.0 73.9 100 85.0Z\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"1.8\\" stroke-linejoin=\\"round\\" stroke-linecap=\\"round\\"/></g><g transform=\\"rotate(288.0 100 100)\\"><path d=\\"M100 85.0C88.0 73.9 88.0 56.1 100 48.0C112.0 56.1 112.0 73.9 100 85.0Z\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"1.8\\" stroke-linejoin=\\"round\\" stroke-linecap=\\"round\\"/></g><g transform=\\"rotate(36.0 100 100)\\"><path d=\\"M100 85.0C92.0 79.3 92.0 70.2 100 66.0C108.0 70.2 108.0 79.3 100 85.0Z\\" fill=\\"currentColor\\" fill-opacity=\\".25\\" stroke=\\"currentColor\\" stroke-width=\\"1.3\\"/></g><g transform=\\"rotate(108.0 100 100)\\"><path d=\\"M100 85.0C92.0 79.3 92.0 70.2 100 66.0C108.0 70.2 108.0 79.3 100 85.0Z\\" fill=\\"currentColor\\" fill-opacity=\\".25\\" stroke=\\"currentColor\\" stroke-width=\\"1.3\\"/></g><g transform=\\"rotate(180.0 100 100)\\"><path d=\\"M100 85.0C92.0 79.3 92.0 70.2 100 66.0C108.0 70.2 108.0 79.3 100 85.0Z\\" fill=\\"currentColor\\" fill-opacity=\\".25\\" stroke=\\"currentColor\\" stroke-width=\\"1.3\\"/></g><g transform=\\"rotate(252.0 100 100)\\"><path d=\\"M100 85.0C92.0 79.3 92.0 70.2 100 66.0C108.0 70.2 108.0 79.3 100 85.0Z\\" fill=\\"currentColor\\" fill-opacity=\\".25\\" stroke=\\"currentColor\\" stroke-width=\\"1.3\\"/></g><g transform=\\"rotate(324.0 100 100)\\"><path d=\\"M100 85.0C92.0 79.3 92.0 70.2 100 66.0C108.0 70.2 108.0 79.3 100 85.0Z\\" fill=\\"currentColor\\" fill-opacity=\\".25\\" stroke=\\"currentColor\\" stroke-width=\\"1.3\\"/></g><polygon points=\\"100,89 111,100 100,111 89,100\\" fill=\\"currentColor\\"/></svg>",duo:"<svg viewBox=\\"0 0 200 200\\" role=\\"img\\" aria-label=\\"Motif\\" xmlns=\\"http://www.w3.org/2000/svg\\"><polygon points=\\"100,12 188,100 100,188 12,100\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2.2\\" opacity=\\".95\\"/><polygon points=\\"82,62 120,100 82,138 44,100\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"1.7\\"/><polygon points=\\"118,62 156,100 118,138 80,100\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"1.7\\"/><polygon points=\\"100,80 120,100 100,120 80,100\\" fill=\\"currentColor\\" opacity=\\".55\\"/></svg>",fantom_variant:"<svg viewBox=\\"0 0 200 200\\" role=\\"img\\" aria-label=\\"Motif\\" xmlns=\\"http://www.w3.org/2000/svg\\"><polygon points=\\"100,12 188,100 100,188 12,100\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2.2\\" opacity=\\".95\\"/><path d=\\"M100.0 80.0L100.0 48.0M119.0 93.8L149.5 83.9M111.8 116.2L130.6 142.1M88.2 116.2L69.4 142.1M81.0 93.8L50.5 83.9M111.8 83.8L121.2 70.9M119.0 106.2L134.2 111.1M100.0 120.0L100.0 136.0M81.0 106.2L65.8 111.1M88.2 83.8L78.8 70.9\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"1.8\\" stroke-linejoin=\\"round\\" stroke-linecap=\\"round\\"/><polygon points=\\"100,89 111,100 100,111 89,100\\" fill=\\"currentColor\\"/></svg>"};\n function category(){clearMotifs();const map={standard:'motif-standard',standard_variant:'motif-standard-variant',dream_variant:'motif-category-svg',dream_warrior:'motif-category-svg',pale:'motif-category-svg',duo:'motif-category-svg',fantom_variant:'motif-category-svg',pantheonist:'motif-dream-warrior'};const categoryName=boss.category||'standard';portrait.classList.add(map[categoryName]||'motif-standard');portraitArt.removeAttribute('src');portraitArt.style.filter='';portraitArt.alt='';const motifSvg=categoryMotifs[categoryName]||categoryMotifs.standard;if(motifSvg){const holder=document.createElement('div');holder.className='category-motif-svg';holder.innerHTML=motifSvg;const svg=holder.firstElementChild;if(svg){svg.removeAttribute('role');svg.removeAttribute('aria-label');}portrait.appendChild(holder);}}
  function stageIndex(){const statuses=[...document.querySelectorAll('.status')];for(let i=statuses.length-1;i>=0;i--)if(statuses[i].classList.contains('checked'))return i;return -1;}
  function gradeFilterForStage(stage){
   if(stage==='attuned')return 'grayscale(0.78) sepia(0.67) saturate(2.80) hue-rotate(0deg) brightness(1.51) contrast(1.28) drop-shadow(0 0 17px rgba(201,166,110,1.00))';
@@ -577,10 +622,11 @@ function makeBossCard(boss){
  article.dataset.integratedBoss='boss-'+boss.id;
  article.dataset.bossId=String(boss.id);
  article.dataset.floor=boss.floor==='extra'?'extra':(boss.floor==='higher'?'higher':'lower');
+ article.dataset.bonusGroup=boss.floor==='extra'?String(boss.bonusGroup||''):'';
  article.dataset.open='true';
  const frame=document.createElement('iframe');
  frame.className='boss-card-frame';
- frame.loading='lazy';
+ {const pi=pairForBoss.get(Number(boss.id));frame.loading=(pi&&pi.first!==Number(boss.id))?'eager':'lazy';}
  frame.referrerPolicy='no-referrer';
  frame.title=(boss.name||'???')+' — Godhome';
  frame.addEventListener('load',()=>{
@@ -597,9 +643,25 @@ function makeBossCard(boss){
 }
 const CACHE_KEY='godhome-progress-v1';let restoringCache=false;
 function readCache(){try{return JSON.parse(localStorage.getItem(CACHE_KEY)||'null')}catch(e){return null}}
-function writeCache(){if(restoringCache)return;try{saveCurrentRecords();sharedBindingRules=readRows(rulesContainer,'rule');const data={checks:checks.map(c=>c.checked),open:Object.fromEntries((allBossCards.length?allBossCards:cards).map(card=>[card.dataset.bossId,card.dataset.open!=='false'])),challenge:activePantheon,covered:[...coveredBosses],motiveMode,themeEnabled,unifyMode,activePairVersion:Object.fromEntries(activePairVersion),bosses:{...(window.__GODHOME_CACHED_BOSSES||{})},notes:{bindingRecords:pantheonBindingRecords,bindingRules:sharedBindingRules}};integratedState.forEach((state,frame)=>{const id=frame?.closest?.('.boss-card')?.dataset.bossId;if(id)data.bosses[id]=state});window.__GODHOME_CACHED_BOSSES=data.bosses;localStorage.setItem(CACHE_KEY,JSON.stringify(data))}catch(e){console.warn('Godhome cache could not be saved',e)}}
+function writeCache(){if(restoringCache)return;try{saveCurrentRecords();sharedBindingRules=readRows(rulesContainer,'rule');const data={schema:2,knownIds:bossData.map(b=>Number(b.id)),checks:checks.map(c=>c.checked),open:Object.fromEntries((allBossCards.length?allBossCards:cards).map(card=>[card.dataset.bossId,card.dataset.open!=='false'])),challenge:activePantheon,covered:[...coveredBosses],motiveMode,themeEnabled,unifyMode,activePairVersion:Object.fromEntries(activePairVersion),bosses:{...(window.__GODHOME_CACHED_BOSSES||{})},notes:{bindingRecords:pantheonBindingRecords,bindingRules:sharedBindingRules}};integratedState.forEach((state,frame)=>{const id=frame?.closest?.('.boss-card')?.dataset.bossId;if(id)data.bosses[id]=state});window.__GODHOME_CACHED_BOSSES=data.bosses;localStorage.setItem(CACHE_KEY,JSON.stringify(data))}catch(e){console.warn('Godhome cache could not be saved',e)}}
+function migrateCache(data){
+ const ids=bossData.map(b=>Number(b.id));
+ let known=Array.isArray(data.knownIds)?data.knownIds.map(Number):null;
+ if(!known){
+  known=Array.from({length:45},(_,i)=>i+1);
+  if(bossData.some(b=>Number(b.id)===50&&b.name==='Ancient Aspid')){
+   const move=obj=>{if(obj&&typeof obj==='object'&&Object.prototype.hasOwnProperty.call(obj,'45')){obj['50']=obj['45'];delete obj['45']}};
+   move(data.bosses);move(data.open);
+   if(Array.isArray(data.covered))data.covered=data.covered.map(String).map(v=>v==='45'?'50':v);
+   known=known.filter(i=>i!==45).concat(50);
+  }
+  data.activePairVersion={};
+ }
+ if(Array.isArray(data.covered)){const set=new Set(data.covered.map(String));ids.forEach(i=>{if(!known.includes(i))set.add(String(i))});data.covered=[...set]}
+ if(data.activePairVersion&&typeof data.activePairVersion==='object')Object.keys(data.activePairVersion).forEach(k=>{const pair=bossVersionPairs[Number(k)],v=Number(data.activePairVersion[k]);if(!pair||!pair.includes(v))delete data.activePairVersion[k]});
+}
 function restoreCache(){
- const data=readCache();if(!data)return;restoringCache=true;
+ const data=readCache();if(!data)return;restoringCache=true;migrateCache(data);
  if(Number.isInteger(data.motiveMode))motiveMode=Math.max(0,Math.min(2,data.motiveMode));
  if(typeof data.themeEnabled==='boolean')themeEnabled=data.themeEnabled;
  if(typeof data.unifyMode==='boolean')unifyMode=data.unifyMode;
@@ -616,7 +678,7 @@ function restoreCache(){
  window.__GODHOME_RESTORED_CHALLENGE=Number.isInteger(data.challenge)?data.challenge:0;
  update();restoringCache=false;
 }
-const GODS_FLOORS=['lower','higher','extra'],GODS_CATEGORIES=['standard','standard_variant','dream_variant','dream_warrior','pantheonist'],SUPPORTED_COVERAGE_VERSION=1;
+const GODS_FLOORS=['lower','higher','extra'],GODS_CATEGORIES=['standard','standard_variant','dream_variant','dream_warrior','pantheonist','pale','duo','fantom_variant'],SUPPORTED_COVERAGE_VERSION=1;
 function validateGods(p){
  if(!p||typeof p!=='object'||!Array.isArray(p.bosses)||!p.bosses.length)return 'Invalid gods.json: the "bosses" list is missing or empty.';
  if(p.coverageVersion!==undefined&&(!Number.isInteger(p.coverageVersion)||p.coverageVersion>SUPPORTED_COVERAGE_VERSION))return 'Unsupported gods.json: coverageVersion '+p.coverageVersion+' is newer than this app supports.';
@@ -632,23 +694,26 @@ function validateGods(p){
   if(!b.images||typeof b.images!=='object')return 'Invalid gods.json: boss '+id+' has no images object.';
   byId.set(id,b);
  }
+ const bg=p.bonusGroups;
+ if(bg!==undefined&&(typeof bg!=='object'||bg===null||Object.values(bg).some(v=>!Number.isFinite(v)||v<0)))return 'Invalid gods.json: "bonusGroups" must map group names to non-negative numbers.';
+ for(const b of p.bosses)if(b.floor==='extra'&&(!bg||!Object.prototype.hasOwnProperty.call(bg,b.bonusGroup)))return 'Invalid gods.json: extra boss '+b.id+' needs a valid bonusGroup.';
  const groups=new Map();
  for(const b of p.bosses){
   if(b.versionGroup===undefined&&b.versionOrder===undefined)continue;
   if(typeof b.versionGroup!=='string'||!b.versionGroup)return 'Invalid gods.json: boss '+b.id+' has an invalid versionGroup.';
   if(!groups.has(b.versionGroup))groups.set(b.versionGroup,[]);groups.get(b.versionGroup).push(b);
  }
- for(const [g,m] of groups){const o=m.map(x=>x.versionOrder).sort();if(m.length!==2||o[0]!==1||o[1]!==2||m[0].floor!==m[1].floor)return 'Invalid gods.json: alternate group "'+g+'" is inconsistent.'}
+ for(const [g,m] of groups){const o=m.map(x=>x.versionOrder).sort();if(m.length<2||m.length>3||o.some((v,i)=>v!==i+1))return 'Invalid gods.json: alternate group "'+g+'" is inconsistent.'}
  return '';
 }
 const INTRO_KEY='godhome-intro-seen-v1';
 function introSeen(){try{return localStorage.getItem(INTRO_KEY)==='1'}catch(e){return false}}
 function markIntroSeen(){try{localStorage.setItem(INTRO_KEY,'1')}catch(e){}}
-function uncoverBasicBosses(){bossData.forEach(b=>{if(b.floor!=='extra'&&b.category!=='pantheonist')coveredBosses.delete(String(b.id))});(allBossCards.length?allBossCards:cards).forEach(card=>{const frame=card.querySelector('.boss-card-frame');frame?.contentWindow?.postMessage({type:'godhome-set-covered',covered:coveredBosses.has(String(card.dataset.bossId))},'*');setCardOpen(card,card.dataset.open==='true')});setChallenge(activePantheon);update();applyFilters();writeCache()}
+function uncoverBasicBosses(){bossData.forEach(b=>{if(b.floor!=='extra'&&b.category!=='dream_variant'&&b.category!=='pantheonist')coveredBosses.delete(String(b.id))});(allBossCards.length?allBossCards:cards).forEach(card=>{const frame=card.querySelector('.boss-card-frame');frame?.contentWindow?.postMessage({type:'godhome-set-covered',covered:coveredBosses.has(String(card.dataset.bossId))},'*');setCardOpen(card,card.dataset.open==='true')});setChallenge(activePantheon);update();applyFilters();writeCache()}
 function maybeShowIntro(){
  if(document.getElementById('introModal')||(introSeen()&&!/[?&]intro\b/.test(location.search)))return;
  const wrap=document.createElement('div');wrap.id='introModal';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-modal','true');wrap.setAttribute('aria-labelledby','introQuestion');
- wrap.innerHTML='<div class="intro-box"><p id="introQuestion">Did you already discover all the gods in open Hallownest and fought their dreams (not counting the Godhome ones)?</p><div class="intro-actions"><button type="button" class="intro-primary">Still much to learn, I have...</button><button type="button" class="intro-secondary">Ain&#39;t afraid of spoilers...</button></div></div>';
+ wrap.innerHTML='<div class="intro-box"><p id="introQuestion">Did you already discover all the gods in open Hallownest (not counting the Godhome ones)?</p><div class="intro-actions"><button type="button" class="intro-primary">Still much to learn, I have...</button><button type="button" class="intro-secondary">Ain&#39;t afraid of spoilers...</button></div></div>';
  const close=()=>{markIntroSeen();wrap.remove()};
  wrap.querySelector('.intro-primary').onclick=close;
  wrap.querySelector('.intro-secondary').onclick=()=>{uncoverBasicBosses();close()};
@@ -665,7 +730,7 @@ function showDataStatus(msg,withImport){
  s.style.display='block';
 }
 function buildFromPayload(payload){
- bossData=payload.bosses;rebuildPairs();coveredBosses=new Set(bossData.map(b=>String(b.id)));
+ bossData=payload.bosses;bonusGroups=payload.bonusGroups||{};rebuildPairs();coveredBosses=new Set(bossData.map(b=>String(b.id)));
  ['lowerBossList','higherBossList','extraBossList'].forEach(id=>document.getElementById(id)?.replaceChildren());
  integratedState.clear();
  bossData.forEach(boss=>{const card=makeBossCard(boss);card.dataset.open='false';document.getElementById('lowerBossList').appendChild(card)});cards=[...document.querySelectorAll('.boss-card')];allBossCards=cards.slice();bossCardById=new Map(cards.map(card=>[Number(card.dataset.bossId),card]));bossFrames=[...document.querySelectorAll('.boss-card-frame')];restoreCache();
@@ -692,7 +757,7 @@ document.getElementById('godsFile').onchange=async e=>{
 
 document.querySelectorAll('.top-controls .button[data-tip]').forEach(btn=>{const place=()=>{const r=btn.getBoundingClientRect(),w=220,left=r.left+r.width/2-w/2,m=8;let shift=0;if(left<m)shift=m-left;else if(left+w>innerWidth-m)shift=innerWidth-m-(left+w);btn.style.setProperty('--tip-shift',shift+'px')};btn.addEventListener('mouseenter',place);btn.addEventListener('focus',place)});
 /* ---- v22b: Markdown progress import/export (coverageVersion 1) ---- */
-const STAGE_NAMES=['Attuned','Ascended','Radiant'],STAGE_KEYS=['attuned','ascended','radiant'],PANTHEON_TITLES=['Binding of Bindings','Pantheon 1','Pantheon 2','Pantheon 3','Pantheon 4'];
+const STAGE_NAMES=['Attuned','Ascended','Radiant'],STAGE_KEYS=['attuned','ascended','radiant'],PANTHEON_TITLES=['Binding of Bindings','Pantheon 1','Pantheon 2','Pantheon 3','Pantheon 4','Pantheon 5','Champions Call'];
 const CHARM_TABLE=(()=>{const doc=new DOMParser().parseFromString(bossCardDocument,'text/html'),byName=new Map(),byToken=new Map();doc.querySelectorAll('.charm-slot').forEach(s=>{let v=[];try{v=JSON.parse(s.dataset.variants||'[]')}catch(e){}const name=s.dataset.name;byName.set(name,v);v.forEach((x,i)=>byToken.set(String(x[1]),{name,variant:i}));const base=String(s.dataset.gameId);if(!byToken.has(base))byToken.set(base,{name,variant:0})});return{byName,byToken}})();
 const mdEsc=t=>String(t||'').trim().replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n');
 const mdUnesc=t=>t.replace(/\\(n|\\)/g,(m,c)=>c==='n'?'\n':'\\');
@@ -724,7 +789,7 @@ function resolveHeading(h,line){
  const named=bossData.filter(x=>x.name.toLowerCase()===t.toLowerCase());
  if(named.length===1)return{boss:named[0],covered:false};
  if(named.length>1)return{error:'Ambiguous boss name "'+t+'" (line '+line+'). Add the boss number after the name.'};
- if((m=t.match(/^(.*\S)\s+(\d+)$/))){const b=bossData.find(x=>Number(x.id)===Number(m[2])&&x.name.toLowerCase()===m[1].toLowerCase());if(b)return{boss:b,covered:false}}
+ if((m=t.match(/^(.*\S)\s+(\d+)$/))){const b=bossData.find(x=>Number(x.id)===Number(m[2])&&(x.name.toLowerCase()===m[1].toLowerCase()||m[1]==='???'));if(b)return{boss:b,covered:false}}
  return{error:'Unknown boss "'+t+'" (line '+line+').'};
 }
 function parseMarkdown(text){
@@ -775,7 +840,7 @@ function applyParsed(r){
  loadPantheonRecords(activePantheon);renderRows(rulesContainer,sharedBindingRules,'rule');
  setChallenge(activePantheon);update();applyFilters();writeCache();
 }
-document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([buildMarkdown()],{type:'text/markdown'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='godhome-progress.md';a.click();URL.revokeObjectURL(url)};
+document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([buildMarkdown()],{type:'text/markdown'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;const now=new Date(),pad=n=>String(n).padStart(2,'0');a.download='Godhome Reflexion '+now.getFullYear()+'.'+pad(now.getMonth()+1)+'.'+pad(now.getDate())+'-'+pad(now.getHours())+'.'+pad(now.getMinutes())+'.md';a.click();URL.revokeObjectURL(url)};
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').onchange=async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
@@ -797,12 +862,20 @@ window.addEventListener('message',e=>{
  const d=e.data||{};
  if(d.type==='godhome-boss-height'){frame.style.height=Math.max(1,Math.min(1800,Number(d.height)||1))+'px'}
  else if(d.type==='godhome-switch-version'){switchPairVersion(Number(d.bossId))}
- else if(d.type==='godhome-uncover-boss'){const id=String(d.bossId);coveredBosses.delete(id);frame.contentWindow?.postMessage({type:'godhome-set-covered',covered:false},'*');const card=frame?.closest?.('.boss-card');if(card)setCardOpen(card,false);writeCache();if(activeView!=='hall'){const level=Number(activeView.replace('pantheon',''));const unlocked=isPantheonUnlocked(level);document.body.classList.toggle('pantheon-locked',!unlocked);document.getElementById('challengeLabel').textContent=unlocked?unlockedChallengeNames[level]:challengeNames[level];renderBossesForView();}}
+ else if(d.type==='godhome-uncover-boss'){const id=String(d.bossId);coveredBosses.delete(id);frame.contentWindow?.postMessage({type:'godhome-set-covered',covered:false},'*');const card=frame?.closest?.('.boss-card');if(card)setCardOpen(card,false);syncPantheonFive();writeCache();if(activeView!=='hall'){const level=viewLevel();const unlocked=isPantheonUnlocked(level);document.body.classList.toggle('pantheon-locked',!unlocked);document.getElementById('challengeLabel').textContent=unlocked?unlockedChallengeNames[level]:challengeNames[level];renderBossesForView();}}
  else if(d.type==='godhome-boss-state'){if(!d.hydrated){const card=frame?.closest?.('.boss-card');if(card)initFrame(frame,card);const bid=card?.dataset.bossId,saved=bid&&window.__GODHOME_CACHED_BOSSES?.[bid];if(saved){frame.contentWindow?.postMessage({type:'godhome-restore-state',...saved},'*');return}}integratedState.set(frame,{statuses:d.statuses||[],notes:d.notes||[],pantheonNote:d.pantheonNote||'',charms:d.charms||{}});update();applyFilters();if(d.hydrated)writeCache()}
 });
 loadGods();
 </script><style id="godhome-v22">
-@media(max-width:1100px){.floors-grid,.pantheon-mode .floors-grid{grid-template-columns:minmax(0,1fr)!important}}
+.boss-list,.below-grid{position:relative}
+.boss-card.alt-parked{position:absolute!important;top:0;left:0;visibility:hidden;pointer-events:none;transform:scale(0);transform-origin:0 0}
+#extraBossList{gap:18px}
+.diamond-step-wrap[hidden],.diamond-connector[hidden]{display:none!important}
+body.pantheon-single .court-floor[data-floor="higher"]{display:none}
+body.pantheon-single .floors-grid{grid-template-columns:minmax(0,1fr)!important}
+body.pantheon-single #lowerBossList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+@media(max-width:1100px){body.pantheon-single #lowerBossList{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.floors-grid,.pantheon-mode .floors-grid{grid-template-columns:minmax(0,1fr)!important}#extraBossList{grid-template-columns:minmax(0,1fr)!important}}
 article.note-card p.binding-types-footer,article.note-card p.binding-types.binding-types-footer,article.note-card p.binding-quote{font:normal 13px/1.5 var(--serif)!important;font-style:normal!important}article.note-card p.binding-types-footer i{font-style:normal!important}.binding-quote i{font-style:italic!important}
 .records-grid .note-card{position:relative}
 .info-i{position:absolute;top:9px;right:9px;width:18px;height:18px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;background:radial-gradient(circle,#425665,#1a2a35);color:var(--gold);font:italic 11px/1 var(--serif);cursor:help;z-index:5}
